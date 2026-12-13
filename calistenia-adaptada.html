@@ -1171,6 +1171,26 @@
     .cal-plan-preview-name { flex: 1; font-size: 13px; font-weight: 600; color: var(--text); }
     .cal-plan-preview-dur { font-size: 12px; font-weight: 700; color: #1b4b8a; padding: 2px 8px; border-radius: 999px; background: rgba(27,75,138,.08); white-space: nowrap; }
     .cal-plan-clear-btn { background: none; border: none; color: #b91c1c; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 0; margin-top: 4px; }
+
+    /* ── FASE 5B: Calendario semanal ── */
+    .cal-week-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; margin-bottom: 10px; }
+    .cal-week-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .cal-week-nav-btn { padding: 8px 12px; border-radius: 10px; border: 1.5px solid rgba(15,23,42,.12); background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .cal-week-nav-btn:disabled { opacity: .35; cursor: default; }
+    .cal-week-label { font-size: 13px; font-weight: 700; color: var(--text); text-align: center; }
+    .cal-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-day-card { border-radius: 10px; padding: 7px 3px; text-align: center; border: 1.5px solid rgba(15,23,42,.08); background: var(--surface); min-height: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .cal-day-card.cal-today { border-color: #1b4b8a; background: rgba(27,75,138,.05); }
+    .cal-day-name { font-size: 9.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .cal-day-num { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-day-num.cal-today-num { color: #1b4b8a; }
+    .cal-day-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: auto; }
+    .cal-day-dot.scheduled { background: #1b4b8a; }
+    .cal-day-dot.completed { background: #15803d; }
+    .cal-day-dot.skipped   { background: #94a3b8; }
+    .cal-week-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .cal-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .cal-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   </style>
 </head>
 
@@ -2009,6 +2029,22 @@
             <div class="cal-plan-confirm-box" id="planConfirmText"></div>
             <div class="cal-plan-preview" id="planPreview"></div>
             <button type="button" class="cal-plan-clear-btn" id="planClear">Eliminar plan guardado</button>
+          </div>
+
+          <!-- Vista de calendario (FASE 5B) -->
+          <div id="calWeekView" hidden style="margin-top:8px;">
+            <div class="cal-week-header">Vista semanal</div>
+            <div class="cal-week-nav">
+              <button type="button" class="cal-week-nav-btn" id="calWeekPrev">&#8592; Anterior</button>
+              <span class="cal-week-label" id="calWeekLabel"></span>
+              <button type="button" class="cal-week-nav-btn" id="calWeekNext">Siguiente &#8594;</button>
+            </div>
+            <div class="cal-week-grid" id="calWeekGrid" role="grid" aria-label="Calendario semanal de ejercicios"></div>
+            <div class="cal-week-legend">
+              <div class="cal-legend-item"><span class="cal-legend-dot" style="background:#1b4b8a;"></span>Programada</div>
+              <div class="cal-legend-item"><span class="cal-legend-dot" style="background:#15803d;"></span>Completada</div>
+              <div class="cal-legend-item"><span class="cal-legend-dot" style="background:#94a3b8;"></span>No realizada</div>
+            </div>
           </div>
 
         </div>
@@ -3477,6 +3513,7 @@
         }
 
         renderProgressPanel();
+        refreshCalendar();
 
         /* Resetear escala de botones */
         Object.keys(regVals).forEach(k => { regVals[k] = null; });
@@ -3667,6 +3704,7 @@
 
         savePlan(sessions);
         renderPlanConfirm(sessions);
+        refreshCalendar();
         hablar('Tu plan fue creado. Tiene ' + sessions.length + ' sesiones programadas.');
       });
     }
@@ -3687,6 +3725,95 @@
         hablar('El plan fue eliminado.');
       });
     }
+
+    /* ══════════════════════════════════════════════════════════
+       CALENDARIO SEMANAL — FASE 5B
+    ══════════════════════════════════════════════════════════ */
+
+    var calWeekView  = document.getElementById('calWeekView');
+    var calWeekGrid  = document.getElementById('calWeekGrid');
+    var calWeekLabel = document.getElementById('calWeekLabel');
+    var calWeekPrev  = document.getElementById('calWeekPrev');
+    var calWeekNext  = document.getElementById('calWeekNext');
+
+    var DAY_ABBR = ['D','L','M','X','J','V','S'];
+
+    function getMonday(d) {
+      var date = new Date(d); date.setHours(0,0,0,0);
+      var day = date.getDay();
+      date.setDate(date.getDate() + (day === 0 ? -6 : 1 - day));
+      return date;
+    }
+
+    function toIso(d) {
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    var currentWeekStart = getMonday(new Date());
+
+    function renderWeekCalendar() {
+      if (!calWeekGrid) return;
+      var plan  = loadPlan();
+      var acts  = loadSessions();
+      var today = toIso(new Date());
+
+      if (plan.length === 0) { if (calWeekView) calWeekView.hidden = true; return; }
+      if (calWeekView) calWeekView.hidden = false;
+
+      var actDates = new Set(acts.map(function(s) { return s.date; }));
+      var planMap  = {};
+      plan.forEach(function(s) { planMap[s.date] = s; });
+
+      var endOfWeek = new Date(currentWeekStart);
+      endOfWeek.setDate(endOfWeek.getDate() + 6);
+      calWeekLabel.textContent =
+        currentWeekStart.getDate() + ' ' + MONTH_ABBR[currentWeekStart.getMonth()] +
+        ' – ' +
+        endOfWeek.getDate() + ' ' + MONTH_ABBR[endOfWeek.getMonth()] + ' ' + endOfWeek.getFullYear();
+
+      calWeekGrid.innerHTML = '';
+      for (var i = 0; i < 7; i++) {
+        var day = new Date(currentWeekStart);
+        day.setDate(day.getDate() + i);
+        var dayIso    = toIso(day);
+        var isToday   = dayIso === today;
+        var planSes   = planMap[dayIso] || null;
+        var completed = planSes && actDates.has(dayIso);
+        var past      = dayIso < today;
+        var skipped   = planSes && past && !completed;
+        var scheduled = planSes && !past && !completed;
+        if (planSes && dayIso === today && !completed) scheduled = true;
+
+        var status = completed ? 'completed' : skipped ? 'skipped' : scheduled ? 'scheduled' : '';
+
+        var card = document.createElement('div');
+        card.className = 'cal-day-card' + (isToday ? ' cal-today' : '');
+        card.setAttribute('role', 'gridcell');
+        card.setAttribute('aria-label',
+          DAY_ABBR[day.getDay()] + ' ' + day.getDate() +
+          (planSes ? (completed ? ' — completada' : skipped ? ' — no realizada' : ' — programada') : ''));
+
+        card.innerHTML =
+          '<span class="cal-day-name">' + DAY_ABBR[day.getDay()] + '</span>' +
+          '<span class="cal-day-num' + (isToday ? ' cal-today-num' : '') + '">' + day.getDate() + '</span>' +
+          (planSes ? '<span class="cal-day-dot ' + status + '" aria-hidden="true"></span>' : '');
+
+        calWeekGrid.appendChild(card);
+      }
+    }
+
+    function refreshCalendar() { renderWeekCalendar(); }
+
+    if (calWeekPrev) calWeekPrev.addEventListener('click', function() {
+      currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+      renderWeekCalendar();
+    });
+    if (calWeekNext) calWeekNext.addEventListener('click', function() {
+      currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+      renderWeekCalendar();
+    });
+
+    renderWeekCalendar();
 
     function renderRoutinePreview(profile, dur) {
       const wrap = document.getElementById('routinePreviewWrap');
