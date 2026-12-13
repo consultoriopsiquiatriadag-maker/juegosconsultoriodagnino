@@ -1191,6 +1191,22 @@
     .cal-week-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
     .cal-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); font-weight: 600; }
     .cal-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── FASE 5C: Sesiones de la semana ── */
+    .cal-wsess-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(15,23,42,.08); flex-wrap: wrap; margin-top: 8px; }
+    .cal-wsess-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cal-wsess-date { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: capitalize; }
+    .cal-wsess-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .cal-wsess-meta { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .cal-wsess-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .cal-wsess-btn { padding: 7px 11px; border-radius: 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; border: none; white-space: nowrap; }
+    .cal-wsess-btn.primary { background: linear-gradient(135deg,#1b4b8a,#133a6e); color: #fff; }
+    .cal-wsess-btn.secondary { background: rgba(27,75,138,.10); color: #1b4b8a; border: 1.5px solid rgba(27,75,138,.20); }
+    .cal-wsess-btn.muted { background: rgba(15,23,42,.06); color: var(--muted); border: 1.5px solid rgba(15,23,42,.12); }
+    .cal-wsess-badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .cal-wsess-badge.completed { background: rgba(34,197,94,.12); color: #15803d; }
+    .cal-wsess-badge.scheduled { background: rgba(27,75,138,.10); color: #1b4b8a; }
+    .cal-wsess-badge.skipped   { background: rgba(15,23,42,.07); color: var(--muted); }
   </style>
 </head>
 
@@ -2045,6 +2061,7 @@
               <div class="cal-legend-item"><span class="cal-legend-dot" style="background:#15803d;"></span>Completada</div>
               <div class="cal-legend-item"><span class="cal-legend-dot" style="background:#94a3b8;"></span>No realizada</div>
             </div>
+            <div id="calWeekSessions" role="list" aria-label="Sesiones de esta semana"></div>
           </div>
 
         </div>
@@ -3778,11 +3795,12 @@
         var dayIso    = toIso(day);
         var isToday   = dayIso === today;
         var planSes   = planMap[dayIso] || null;
+        var manualSkip = planSes && planSes.status === 'skipped';
         var completed = planSes && actDates.has(dayIso);
         var past      = dayIso < today;
-        var skipped   = planSes && past && !completed;
-        var scheduled = planSes && !past && !completed;
-        if (planSes && dayIso === today && !completed) scheduled = true;
+        var skipped   = manualSkip || (planSes && past && !completed);
+        var scheduled = planSes && !past && !completed && !manualSkip;
+        if (planSes && dayIso === today && !completed && !manualSkip) scheduled = true;
 
         var status = completed ? 'completed' : skipped ? 'skipped' : scheduled ? 'scheduled' : '';
 
@@ -3800,6 +3818,94 @@
 
         calWeekGrid.appendChild(card);
       }
+      renderWeekSessions();
+    }
+
+    function markPlanSkipped(sessionId) {
+      var plan = loadPlan();
+      for (var i = 0; i < plan.length; i++) {
+        if (plan[i].id === sessionId) { plan[i].status = 'skipped'; break; }
+      }
+      savePlan(plan);
+      renderWeekCalendar();
+    }
+
+    function renderWeekSessions() {
+      var el = document.getElementById('calWeekSessions');
+      if (!el) return;
+      var plan     = loadPlan();
+      var acts     = loadSessions();
+      var today    = toIso(new Date());
+      var actDates = new Set(acts.map(function(s) { return s.date; }));
+      var planMap  = {};
+      plan.forEach(function(s) { planMap[s.date] = s; });
+
+      var items = [];
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(currentWeekStart);
+        d.setDate(d.getDate() + i);
+        var dIso = toIso(d);
+        if (planMap[dIso]) items.push({ ses: planMap[dIso], dIso: dIso });
+      }
+
+      if (items.length === 0) {
+        el.innerHTML = '<p style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0 4px;">No hay sesiones programadas para esta semana.</p>';
+        return;
+      }
+
+      el.innerHTML = '';
+      items.forEach(function(item) {
+        var ses       = item.ses;
+        var dIso      = item.dIso;
+        var manualSkip = ses.status === 'skipped';
+        var completed = actDates.has(dIso);
+        var past      = dIso < today;
+        var isToday   = dIso === today;
+
+        var statusHtml = '', actionsHtml = '';
+        if (completed) {
+          statusHtml = '<span class="cal-wsess-badge completed">Completada</span>';
+        } else if (manualSkip) {
+          statusHtml = '<span class="cal-wsess-badge skipped">Omitida</span>';
+        } else if (past && !isToday) {
+          actionsHtml =
+            '<button type="button" class="cal-wsess-btn secondary" data-action="register" data-date="'+dIso+'" data-routine="'+ses.routine+'" data-dur="'+ses.dur+'">Registrar</button>' +
+            '<button type="button" class="cal-wsess-btn muted"      data-action="skip"     data-id="'+ses.id+'">Omitir</button>';
+        } else if (isToday) {
+          actionsHtml =
+            '<button type="button" class="cal-wsess-btn primary"    data-action="start"    data-routine="'+ses.routine+'" data-dur="'+ses.dur+'">Comenzar ahora</button>' +
+            '<button type="button" class="cal-wsess-btn secondary"  data-action="register" data-date="'+dIso+'" data-routine="'+ses.routine+'" data-dur="'+ses.dur+'">Registrar</button>';
+        } else {
+          statusHtml = '<span class="cal-wsess-badge scheduled">Programada</span>';
+        }
+
+        var row = document.createElement('div');
+        row.className = 'cal-wsess-item';
+        row.setAttribute('role', 'listitem');
+        row.innerHTML =
+          '<div class="cal-wsess-info">' +
+            '<span class="cal-wsess-date">' + formatPlanDate(dIso) + '</span>' +
+            '<span class="cal-wsess-name">' + (ROUTINE_LABELS[ses.routine] || ses.routine) + '</span>' +
+            '<span class="cal-wsess-meta">' + (ses.time ? ses.time + ' · ' : '') + ses.dur + ' min</span>' +
+          '</div>' +
+          '<div class="cal-wsess-actions">' + statusHtml + actionsHtml + '</div>';
+        el.appendChild(row);
+      });
+
+      el.querySelectorAll('[data-action]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var action = btn.dataset.action;
+          if (action === 'start') {
+            startRoutineExec(btn.dataset.routine, parseInt(btn.dataset.dur, 10));
+          } else if (action === 'register') {
+            var reg = document.getElementById('registro');
+            if (reg) reg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            prefillRegForm({ date: btn.dataset.date, routine: btn.dataset.routine, dur: parseInt(btn.dataset.dur, 10) });
+          } else if (action === 'skip') {
+            markPlanSkipped(parseInt(btn.dataset.id, 10));
+          }
+        });
+      });
     }
 
     function refreshCalendar() { renderWeekCalendar(); }
