@@ -1133,6 +1133,22 @@
     .cal-reg-required.visible { display: block; }
     .cal-reg-success { display: none; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.22); color: #15803d; font-size: 14px; font-weight: 600; }
     .cal-reg-success.visible { display: flex; animation: fadeSlideDown .22s ease both; }
+
+    /* ── FASE 4B: Panel de progreso ── */
+    .cal-prog-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .cal-prog-stat { padding: 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(15,23,42,.08); text-align: center; }
+    .cal-prog-stat-num { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-prog-stat-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .cal-prog-history-title { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; margin-bottom: 8px; }
+    .cal-prog-history { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .cal-prog-history-item { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(15,23,42,.07); flex-wrap: wrap; }
+    .cal-prog-date { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 52px; }
+    .cal-prog-name { flex: 1; font-size: 13px; font-weight: 600; color: var(--text); }
+    .cal-prog-effort { font-size: 11.5px; font-weight: 600; color: #1b4b8a; padding: 2px 8px; border-radius: 999px; background: rgba(27,75,138,.08); white-space: nowrap; }
+    .cal-prog-sep { margin: 14px 0; height: 1px; background: rgba(15,23,42,.08); }
+
+    /* Botón registrar en pantalla de fin */
+    .cal-exec-end-register { padding: 14px 32px; border-radius: 14px; background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: none; box-shadow: 0 6px 20px rgba(27,75,138,.22); }
   </style>
 </head>
 
@@ -1752,6 +1768,27 @@
         <h2 class="cal-section-title" id="cal-reg-title">Registro de actividad</h2>
         <p class="cal-section-sub">Registrá cómo te sentiste después de cada sesión. Los datos se guardan solo en tu dispositivo.</p>
 
+        <!-- Panel de progreso (FASE 4B) -->
+        <div id="progPanel" hidden>
+          <div class="cal-prog-stats">
+            <div class="cal-prog-stat">
+              <div class="cal-prog-stat-num" id="progTotal">0</div>
+              <div class="cal-prog-stat-label">Sesiones</div>
+            </div>
+            <div class="cal-prog-stat">
+              <div class="cal-prog-stat-num" id="progMinutes">0</div>
+              <div class="cal-prog-stat-label">Minutos</div>
+            </div>
+            <div class="cal-prog-stat">
+              <div class="cal-prog-stat-num" id="progDays">0</div>
+              <div class="cal-prog-stat-label">Días activos</div>
+            </div>
+          </div>
+          <div class="cal-prog-history-title">Últimas sesiones</div>
+          <div class="cal-prog-history" id="progHistory"></div>
+          <div class="cal-prog-sep"></div>
+        </div>
+
         <div id="regSuccess" class="cal-reg-success" role="status" aria-live="polite">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <circle cx="9" cy="9" r="8" stroke="#16a34a" stroke-width="1.6" fill="rgba(34,197,94,.12)"/>
@@ -2113,6 +2150,7 @@
               <div class="cal-exec-end-stat-label">Minutos</div>
             </div>
           </div>
+          <button class="cal-exec-end-register" id="execEndRegister" type="button">Registrar esta sesión</button>
           <button class="cal-exec-end-close" id="execEndClose">Cerrar</button>
         </div>
       </div>
@@ -3341,6 +3379,8 @@
           success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
+        renderProgressPanel();
+
         /* Resetear escala de botones */
         Object.keys(regVals).forEach(k => { regVals[k] = null; });
         document.querySelectorAll('.cal-reg-scale-btn').forEach(b => {
@@ -3379,6 +3419,54 @@
             success.textContent = 'Sesión guardada correctamente.';
           }, 2500);
         }
+      });
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       PANEL DE PROGRESO — FASE 4B
+    ══════════════════════════════════════════════════════════ */
+
+    const ROUTINE_LABELS = {
+      sedentarismo: 'Sedentarismo', sobrepeso: 'Sobrepeso',
+      rigidez: 'Rigidez articular', dolor: 'Dolor crónico', personalizada: 'Personalizada',
+    };
+
+    function renderProgressPanel() {
+      const sessions = loadSessions();
+      const panel = document.getElementById('progPanel');
+      if (!panel) return;
+      if (sessions.length === 0) { panel.hidden = true; return; }
+      panel.hidden = false;
+      document.getElementById('progTotal').textContent   = sessions.length;
+      document.getElementById('progMinutes').textContent = sessions.reduce(function(a,s){ return a + (s.dur||0); }, 0);
+      document.getElementById('progDays').textContent    = new Set(sessions.map(function(s){ return s.date; })).size;
+      var hEl = document.getElementById('progHistory');
+      hEl.innerHTML = '';
+      sessions.slice(0,5).forEach(function(s){
+        var el = document.createElement('div');
+        el.className = 'cal-prog-history-item';
+        var d = s.date ? s.date.split('-').reverse().join('/') : '—';
+        var routineLabel = ROUTINE_LABELS[s.routine] || s.routine || '—';
+        el.innerHTML =
+          '<span class="cal-prog-date">' + d + '</span>' +
+          '<span class="cal-prog-name">' + routineLabel + (s.dur ? ' · ' + s.dur + ' min' : '') + '</span>' +
+          (s.effort ? '<span class="cal-prog-effort">Esfuerzo ' + s.effort + '/5</span>' : '');
+        hEl.appendChild(el);
+      });
+    }
+
+    renderProgressPanel();
+
+    /* ── Botón "Registrar esta sesión" en pantalla de fin ── */
+    var execEndRegisterBtn = document.getElementById('execEndRegister');
+    if (execEndRegisterBtn) {
+      execEndRegisterBtn.addEventListener('click', function() {
+        closeExecOverlay();
+        setTimeout(function() {
+          var reg = document.getElementById('registro');
+          if (reg) reg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (lastRoutineData) prefillRegForm(lastRoutineData);
+        }, 360);
       });
     }
 
