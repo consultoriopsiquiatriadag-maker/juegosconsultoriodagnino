@@ -1,0 +1,3424 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calistenia funcional adaptada — Consultorio Dr. Pedro Nicolas Dagnino</title>
+  <meta name="description" content="Ejercicios progresivos de movilidad, activación y fortalecimiento para personas con sedentarismo, sobrepeso, rigidez articular o dolor crónico. Instructor de voz incluido." />
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e2239">
+  <link rel="canonical" href="https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Consultorio Dr. Pedro Nicolas Dagnino">
+  <meta property="og:title" content="Calistenia funcional adaptada">
+  <meta property="og:description" content="Ejercicios progresivos para recuperar movilidad, fuerza y confianza en el movimiento.">
+  <meta property="og:url" content="https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/app.css?v=1">
+  <link rel="stylesheet" href="assets/css/topics.css?v=1">
+  <link rel="stylesheet" href="assets/css/tools-contrast.css?v=1">
+
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       CALISTENIA ADAPTADA — estilos específicos del módulo
+       Prefijo: .cal-
+    ══════════════════════════════════════════════════════════ */
+
+    /* ── Barra ONLINE ── */
+    .cal-online {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(14,34,57,.97);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .cal-online .dot {
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,.55);
+      animation: onlinePulse 1.35s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes onlinePulse {
+      0%   { transform:scale(1);    box-shadow:0 0 0 0 rgba(34,197,94,.55); }
+      55%  { transform:scale(1.08); box-shadow:0 0 0 10px rgba(34,197,94,0); }
+      100% { transform:scale(1);    box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+    .cal-online-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(226,232,240,.88);
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero del módulo ── */
+    .cal-hero {
+      background: linear-gradient(160deg, #0b1f38 0%, #0e2a44 55%, #0a1c30 100%);
+      color: #fff;
+      padding: 46px 0 40px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .cal-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle 480px at 85% 50%, rgba(196,122,43,.08) 0%, transparent 70%),
+        radial-gradient(circle 300px at 10% 80%, rgba(34,197,94,.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cal-hero-inner {
+      max-width: 760px;
+      position: relative;
+    }
+    .cal-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(196,122,43,.18);
+      border: 1px solid rgba(196,122,43,.30);
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5c97a;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cal-hero h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin: 0 0 14px;
+      color: #fff;
+    }
+    .cal-hero-sub {
+      font-size: clamp(15px, 2.5vw, 18px);
+      font-weight: 500;
+      color: rgba(196,220,255,.82);
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+    .cal-hero-intro {
+      font-size: 15px;
+      color: rgba(226,232,240,.78);
+      line-height: 1.72;
+      max-width: 64ch;
+      margin: 0;
+    }
+    .cal-hero-intro p { margin: 0 0 10px; }
+    .cal-hero-intro p:last-child { margin: 0; }
+
+    /* ── Aviso de seguridad reforzado ── */
+    .cal-safety {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(196,122,43,.08);
+      border: 1px solid rgba(196,122,43,.28);
+      margin-top: 10px;
+    }
+    .cal-safety-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cal-safety-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(196,122,43,.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cal-safety-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .cal-safety-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .cal-safety-body li { margin-bottom: 4px; }
+    .cal-safety-alarm {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(220,38,38,.07);
+      border: 1px solid rgba(220,38,38,.18);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .cal-safety-alarm strong { color: #b91c1c; }
+
+    /* ── Sección genérica ── */
+    .cal-section {
+      margin-bottom: 10px;
+    }
+    .cal-section-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .cal-section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Selector de perfil ── */
+    .cal-profiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .cal-profiles { grid-template-columns: 1fr; }
+    }
+    .cal-profile-card {
+      padding: 16px 15px;
+      border-radius: 16px;
+      border: 2px solid rgba(15,23,42,.09);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+    .cal-profile-card:hover {
+      border-color: rgba(27,61,99,.30);
+      box-shadow: 0 6px 20px rgba(14,34,57,.10);
+      transform: translateY(-1px);
+    }
+    .cal-profile-card.selected {
+      border-color: #1b4b8a;
+      background: rgba(27,75,138,.06);
+      box-shadow: 0 0 0 3px rgba(27,75,138,.14);
+    }
+    .cal-profile-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .cal-profile-icon svg { width: 22px; height: 22px; }
+    .cal-profile-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .cal-profile-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .cal-profile-check {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 20px; height: 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(15,23,42,.18);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .cal-profile-card.selected .cal-profile-check {
+      background: #1b4b8a;
+      border-color: #1b4b8a;
+    }
+    .cal-profile-check svg { opacity: 0; transition: opacity .15s ease; }
+    .cal-profile-card.selected .cal-profile-check svg { opacity: 1; }
+
+    /* ── Selector de duración ── */
+    .cal-durations {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cal-dur-btn {
+      flex: 1;
+      min-width: 80px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 2px solid rgba(15,23,42,.09);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cal-dur-btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cal-dur-btn:hover {
+      border-color: rgba(27,61,99,.30);
+      box-shadow: 0 4px 14px rgba(14,34,57,.08);
+    }
+    .cal-dur-btn.selected {
+      border-color: #1b4b8a;
+      background: rgba(27,75,138,.06);
+      box-shadow: 0 0 0 3px rgba(27,75,138,.14);
+      color: #1b4b8a;
+    }
+    .cal-dur-btn.selected span { color: #1b4b8a; }
+
+    /* ── Panel de instructor de voz ── */
+    .cal-voice-panel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(14,34,57,.05);
+      border: 1px solid rgba(14,34,57,.10);
+      flex-wrap: wrap;
+    }
+    .cal-voice-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cal-voice-label svg { width: 18px; height: 18px; color: #1b4b8a; }
+    .cal-voice-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .cal-voice-switch {
+      position: relative;
+      width: 44px; height: 24px;
+      flex-shrink: 0;
+    }
+    .cal-voice-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .cal-voice-slider {
+      position: absolute; inset: 0;
+      background: rgba(15,23,42,.18);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .cal-voice-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 3px; top: 3px;
+      background: #fff;
+      border-radius: 999px;
+      transition: transform .2s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,.18);
+    }
+    .cal-voice-switch input:checked + .cal-voice-slider { background: #1b4b8a; }
+    .cal-voice-switch input:checked + .cal-voice-slider::before { transform: translateX(20px); }
+    .cal-voice-switch input:focus-visible + .cal-voice-slider {
+      outline: 2px solid rgba(27,75,138,.55);
+      outline-offset: 2px;
+    }
+    .cal-voice-on-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 36px;
+    }
+    .cal-voice-speed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .cal-voice-speed-label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cal-speed-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .cal-speed-btn.active {
+      background: rgba(27,75,138,.12);
+      border-color: rgba(27,75,138,.35);
+      color: #1b4b8a;
+    }
+    .cal-voice-test {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(27,75,138,.35);
+      background: rgba(27,75,138,.08);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1b4b8a;
+      cursor: pointer;
+      transition: background .15s ease;
+      white-space: nowrap;
+    }
+    .cal-voice-test:hover { background: rgba(27,75,138,.14); }
+
+    /* ── Botón principal ── */
+    .cal-cta {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(135deg, #1b4b8a 0%, #133a6e 60%, #0e2a52 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .15px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(27,75,138,.30);
+      transition: transform .15s ease, box-shadow .18s ease, opacity .15s ease;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .cal-cta::after {
+      content: "";
+      position: absolute; top: 0; left: -80%;
+      width: 55%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,.18), transparent);
+      transform: skewX(-18deg);
+      transition: left .55s cubic-bezier(.22,1,.36,1);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .cal-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 48px rgba(27,75,138,.36); }
+      .cal-cta:hover::after { left: 130%; }
+    }
+    .cal-cta:active { transform: translateY(1px); opacity: .9; }
+    .cal-cta:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .cal-cta-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: .78;
+      margin-top: 3px;
+    }
+    .cal-cta-warning {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(196,122,43,.10);
+      border: 1px solid rgba(196,122,43,.25);
+      font-size: 13px;
+      color: var(--text);
+      text-align: left;
+    }
+    .cal-cta-warning.visible { display: block; }
+
+    /* ── Biblioteca de ejercicios ── */
+    .cal-group-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cal-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-tab:hover { background: rgba(27,75,138,.06); border-color: rgba(27,75,138,.22); color: var(--text); }
+    .cal-tab.active {
+      background: rgba(27,75,138,.10);
+      border-color: rgba(27,75,138,.35);
+      color: #1b4b8a;
+    }
+    .cal-tab-dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .cal-exercise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .cal-exercise-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .cal-exercise-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .cal-ex-card {
+      padding: 14px 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,.09);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow .18s ease, transform .15s ease;
+    }
+    @media (hover: hover) {
+      .cal-ex-card:hover {
+        box-shadow: 0 8px 24px rgba(14,34,57,.10);
+        transform: translateY(-2px);
+      }
+    }
+    .cal-ex-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cal-ex-icon svg { width: 20px; height: 20px; }
+    .cal-ex-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin: 0;
+      flex: 1;
+    }
+    .cal-ex-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cal-ex-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.06);
+      color: var(--muted);
+      border: 1px solid rgba(15,23,42,.08);
+    }
+    .cal-ex-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .cal-ex-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: background .15s ease, border-color .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cal-ex-btn:hover { background: rgba(27,75,138,.06); border-color: rgba(27,75,138,.22); }
+    .cal-ex-btn.primary {
+      background: rgba(27,75,138,.10);
+      border-color: rgba(27,75,138,.30);
+      color: #1b4b8a;
+    }
+    .cal-ex-btn.primary:hover { background: rgba(27,75,138,.16); }
+
+    /* ── Pantalla de ejercicio (placeholder FASE 1) ── */
+    .cal-exec-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 48px 24px;
+      text-align: center;
+      border: 2px dashed rgba(27,75,138,.20);
+      border-radius: 20px;
+      background: rgba(27,75,138,.03);
+    }
+    .cal-exec-placeholder svg { width: 48px; height: 48px; color: rgba(27,75,138,.35); }
+    .cal-exec-placeholder p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 38ch;
+      line-height: 1.55;
+    }
+    .cal-phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(27,75,138,.10);
+      border: 1px solid rgba(27,75,138,.22);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1b4b8a;
+      letter-spacing: .3px;
+    }
+
+    /* ── Registro y planificador (placeholders FASE 1) ── */
+    .cal-coming-soon {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: rgba(15,23,42,.03);
+      border: 1px dashed rgba(15,23,42,.14);
+    }
+    .cal-coming-soon-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(15,23,42,.06);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cal-coming-soon p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .cal-coming-soon strong { color: var(--text); }
+
+    /* ── Recursos relacionados ── */
+    .cal-resources {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .cal-resources { grid-template-columns: 1fr; }
+    }
+    .cal-resource-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.09);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+    }
+    .cal-resource-link:hover {
+      box-shadow: 0 6px 18px rgba(14,34,57,.09);
+      transform: translateY(-1px);
+      border-color: rgba(27,75,138,.25);
+    }
+    .cal-resource-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cal-resource-icon svg { width: 18px; height: 18px; }
+    .cal-resource-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cal-resource-arrow svg { width: 15px; height: 15px; }
+
+    /* ── CTA de turnos final ── */
+    .cal-turnos-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 18px;
+    }
+    @media (min-width: 560px) {
+      .cal-turnos-cta {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    .cal-turnos-cta p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ── Grupos de ejercicios: colores ── */
+    .grp-a { background: rgba(14,165,233,.12); }
+    .grp-a svg, .grp-a-icon { color: #0284c7; }
+    .grp-b { background: rgba(34,197,94,.12); }
+    .grp-b svg, .grp-b-icon { color: #15803d; }
+    .grp-c { background: rgba(196,122,43,.14); }
+    .grp-c svg, .grp-c-icon { color: #9a5a1a; }
+    .grp-d { background: rgba(139,92,246,.12); }
+    .grp-d svg, .grp-d-icon { color: #6d28d9; }
+
+    /* ── Perfil: colores ── */
+    .prf-a { background: rgba(14,165,233,.10); }
+    .prf-b { background: rgba(34,197,94,.10); }
+    .prf-c { background: rgba(196,122,43,.12); }
+    .prf-d { background: rgba(139,92,246,.10); }
+
+    /* ── Separador ── */
+    .cal-divider {
+      height: 1px;
+      background: rgba(15,23,42,.07);
+      margin: 4px 0;
+    }
+
+    /* ── Accesibilidad: reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .cal-online .dot { animation: none; }
+      .cal-cta, .cal-cta::after,
+      .cal-profile-card, .cal-dur-btn,
+      .cal-ex-card, .cal-resource-link { transition: none; }
+    }
+
+    /* ── Offset scroll para header fijo ── */
+    [id] { scroll-margin-top: 72px; }
+
+    /* ══════════════════════════════════════════════════════════
+       FASE 2B — Modal de detalle de ejercicio
+    ══════════════════════════════════════════════════════════ */
+
+    .cal-modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(5,12,25,.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex; align-items: flex-end;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    @media (min-width: 560px) {
+      .cal-modal-overlay { align-items: center; justify-content: center; }
+    }
+    .cal-modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cal-modal {
+      background: var(--surface, #fff);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: translateY(32px);
+      transition: transform .28s cubic-bezier(.22,1,.36,1);
+    }
+    @media (min-width: 560px) {
+      .cal-modal {
+        max-width: 540px;
+        border-radius: 24px;
+        max-height: 88vh;
+        box-shadow: 0 32px 80px rgba(5,12,25,.28);
+      }
+    }
+    .cal-modal-overlay.open .cal-modal { transform: translateY(0); }
+
+    .cal-modal-handle {
+      display: flex; justify-content: center;
+      padding: 14px 0 6px;
+    }
+    @media (min-width: 560px) { .cal-modal-handle { display: none; } }
+    .cal-modal-handle-bar {
+      width: 36px; height: 4px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.18);
+    }
+
+    .cal-modal-head {
+      padding: 4px 18px 14px;
+      display: flex; align-items: flex-start; gap: 12px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .cal-modal-head-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cal-modal-head-icon svg { width: 22px; height: 22px; }
+    .cal-modal-head-text { flex: 1; min-width: 0; }
+    .cal-modal-title {
+      font-size: 17px; font-weight: 800; color: var(--text);
+      margin: 0 0 3px; line-height: 1.25;
+    }
+    .cal-modal-group-badge {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .cal-modal-group-dot {
+      width: 7px; height: 7px;
+      border-radius: 999px; flex-shrink: 0;
+    }
+    .cal-modal-close {
+      width: 32px; height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; margin-top: 2px;
+      color: var(--text);
+    }
+    .cal-modal-close:hover { background: rgba(15,23,42,.06); }
+
+    .cal-modal-body { padding: 16px 18px 0; }
+
+    /* Selector de variantes */
+    .cal-variant-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cal-variant-btn {
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      border: 2px solid rgba(15,23,42,.09);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px; font-weight: 700;
+      color: var(--text);
+      cursor: pointer; text-align: center;
+      line-height: 1.25;
+      transition: border-color .15s ease, background .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cal-variant-btn span {
+      display: block;
+      font-size: 11px; font-weight: 400;
+      color: var(--muted); margin-top: 2px;
+    }
+    .cal-variant-btn:hover { border-color: rgba(27,75,138,.28); }
+    .cal-variant-btn.active {
+      border-color: #1b4b8a;
+      background: rgba(27,75,138,.06);
+      color: #1b4b8a;
+    }
+    .cal-variant-btn.active span { color: rgba(27,75,138,.70); }
+
+    .cal-variant-desc {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(27,75,138,.05);
+      border: 1px solid rgba(27,75,138,.14);
+      font-size: 13.5px; color: var(--text);
+      line-height: 1.6; margin-bottom: 14px;
+    }
+
+    /* Pasos */
+    .cal-modal-steps-title {
+      font-size: 12px; font-weight: 700;
+      color: var(--muted); letter-spacing: .4px;
+      text-transform: uppercase; margin: 0 0 8px;
+    }
+    .cal-steps-list {
+      list-style: none; margin: 0 0 14px; padding: 0;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .cal-step-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(15,23,42,.03);
+      border: 1px solid rgba(15,23,42,.07);
+    }
+    .cal-step-num {
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      background: rgba(27,75,138,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #1b4b8a;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .cal-step-text {
+      font-size: 13.5px; color: var(--text); line-height: 1.55;
+    }
+
+    /* Precaución */
+    .cal-modal-precaution {
+      font-size: 13px; color: var(--text);
+      line-height: 1.55; padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(196,122,43,.06);
+      border: 1px solid rgba(196,122,43,.20);
+      margin-bottom: 14px;
+    }
+    .cal-modal-precaution strong { color: #9a5a1a; }
+
+    /* Acciones del modal */
+    .cal-modal-actions {
+      position: sticky; bottom: 0;
+      display: flex; gap: 10px;
+      padding: 12px 18px 20px;
+      background: var(--surface);
+      border-top: 1px solid rgba(15,23,42,.07);
+    }
+    .cal-modal-btn-start {
+      flex: 1; padding: 14px 10px;
+      border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #1b4b8a 0%, #133a6e 100%);
+      color: #fff; font-family: inherit;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      transition: transform .14s ease, opacity .14s ease;
+    }
+    .cal-modal-btn-start:hover { transform: translateY(-1px); }
+    .cal-modal-btn-start:active { transform: none; opacity: .9; }
+    .cal-modal-btn-add {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(27,75,138,.30);
+      background: rgba(27,75,138,.08);
+      color: #1b4b8a; font-family: inherit;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: background .15s ease;
+      white-space: nowrap;
+    }
+    .cal-modal-btn-add:hover { background: rgba(27,75,138,.14); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cal-modal-overlay, .cal-modal,
+      .cal-variant-btn, .cal-modal-btn-start { transition: none; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FASE 2C — Pantalla de ejecución
+    ══════════════════════════════════════════════════════════ */
+    .cal-exec-overlay {
+      position: fixed; inset: 0;
+      background: var(--bg, #f8fafc);
+      z-index: 1100;
+      display: flex; flex-direction: column;
+      transform: translateY(100%);
+      transition: transform .32s cubic-bezier(.22,1,.36,1);
+      overflow: hidden;
+    }
+    .cal-exec-overlay.open { transform: translateY(0); }
+
+    .cal-exec-topbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      flex-shrink: 0; background: var(--surface);
+    }
+    .cal-exec-title-block { flex: 1; min-width: 0; }
+    .cal-exec-label { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; margin-bottom: 2px; }
+    .cal-exec-name { font-size: 17px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-exec-close {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: var(--surface); cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: var(--text);
+    }
+    .cal-exec-close:hover { background: rgba(15,23,42,.06); }
+
+    .cal-exec-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 20px 16px 32px;
+      display: flex; flex-direction: column; gap: 14px;
+      max-width: 540px; margin: 0 auto; width: 100%;
+    }
+
+    .cal-exec-timer-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 16px 0 4px;
+    }
+    .cal-exec-ring { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+    .cal-exec-ring svg { transform: rotate(-90deg); }
+    .cal-exec-ring-bg { stroke: rgba(27,75,138,.10); }
+    .cal-exec-ring-fg { stroke: #1b4b8a; stroke-linecap: round; transition: stroke-dashoffset .9s linear; }
+    .cal-exec-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .cal-exec-secs { font-size: 38px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-exec-secs-label { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .3px; }
+    .cal-exec-step-counter { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+    .cal-exec-variant-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: 999px; background: rgba(27,75,138,.08); border: 1px solid rgba(27,75,138,.18);
+      font-size: 12.5px; font-weight: 600; color: #1b4b8a; align-self: flex-start;
+    }
+    .cal-exec-instruction {
+      padding: 16px 18px; border-radius: 18px;
+      background: var(--surface); border: 1px solid rgba(15,23,42,.08);
+      box-shadow: 0 2px 10px rgba(15,23,42,.05);
+    }
+    .cal-exec-instr-step { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; margin-bottom: 7px; }
+    .cal-exec-instr-text { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.55; margin: 0; }
+
+    .cal-exec-routine-progress { display: flex; flex-direction: column; gap: 5px; }
+    .cal-exec-routine-bar-wrap { height: 5px; border-radius: 999px; background: rgba(27,75,138,.10); overflow: hidden; }
+    .cal-exec-routine-bar { height: 100%; border-radius: 999px; background: linear-gradient(to right, #1b4b8a, #2563eb); transition: width .4s ease; }
+    .cal-exec-routine-label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .cal-exec-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cal-exec-btn {
+      flex: 1; padding: 15px 10px; border-radius: 16px; border: none;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; min-width: 80px;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    .cal-exec-btn:active { transform: scale(.97); opacity: .9; }
+    .cal-exec-btn-pause  { background: rgba(27,75,138,.10); color: #1b4b8a; border: 1px solid rgba(27,75,138,.22); }
+    .cal-exec-btn-next   { background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; box-shadow: 0 6px 20px rgba(27,75,138,.22); }
+    .cal-exec-btn-finish { background: rgba(220,38,38,.08); color: #b91c1c; border: 1px solid rgba(220,38,38,.18); }
+
+    .cal-exec-rest { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 24px 0; }
+    .cal-exec-rest-icon { width: 64px; height: 64px; border-radius: 999px; background: rgba(34,197,94,.10); display: flex; align-items: center; justify-content: center; }
+    .cal-exec-rest-secs { font-size: 56px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-exec-rest-label { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .cal-exec-rest-next { font-size: 13px; color: var(--muted); padding: 8px 14px; border-radius: 10px; background: rgba(27,75,138,.06); border: 1px solid rgba(27,75,138,.14); }
+
+    .cal-exec-end { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 32px 0; }
+    .cal-exec-end-icon { width: 72px; height: 72px; border-radius: 999px; background: rgba(34,197,94,.12); display: flex; align-items: center; justify-content: center; }
+    .cal-exec-end-icon svg { width: 36px; height: 36px; }
+    .cal-exec-end-title { font-size: 24px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.2; }
+    .cal-exec-end-sub { font-size: 15px; color: var(--muted); line-height: 1.55; margin: 0; max-width: 36ch; }
+    .cal-exec-end-stats { display: flex; gap: 10px; }
+    .cal-exec-end-stat { padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(15,23,42,.08); text-align: center; min-width: 80px; }
+    .cal-exec-end-stat-num { font-size: 24px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-exec-end-stat-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .cal-exec-end-close { padding: 14px 32px; border-radius: 14px; background: rgba(27,75,138,.10); border: 1px solid rgba(27,75,138,.22); color: #1b4b8a; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cal-exec-overlay, .cal-exec-ring-fg,
+      .cal-exec-routine-bar, .cal-exec-btn { transition: none; }
+    }
+
+    /* ── FASE 2D: Cola personalizada ── */
+    .cal-myqueue-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 16px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .cal-myqueue-empty-icon { width: 48px; height: 48px; border-radius: 999px; background: rgba(27,75,138,.06); display: flex; align-items: center; justify-content: center; }
+    .cal-myqueue-counter { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .cal-myqueue-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; padding: 0; list-style: none; }
+    .cal-myqueue-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(15,23,42,.08); }
+    .cal-myqueue-item-num { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 20px; text-align: center; }
+    .cal-myqueue-item-name { flex: 1; font-size: 14px; font-weight: 600; color: var(--text); }
+    .cal-myqueue-item-group { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .cal-myqueue-item-group.grp-a { background: rgba(2,132,199,.10); color: #0284c7; }
+    .cal-myqueue-item-group.grp-b { background: rgba(21,128,61,.10); color: #15803d; }
+    .cal-myqueue-item-group.grp-c { background: rgba(154,90,26,.10); color: #9a5a1a; }
+    .cal-myqueue-item-group.grp-d { background: rgba(109,40,217,.10); color: #6d28d9; }
+    .cal-myqueue-item-remove { width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(220,38,38,.20); background: rgba(220,38,38,.06); color: #dc2626; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .cal-myqueue-item-remove:hover { background: rgba(220,38,38,.14); }
+    .cal-myqueue-actions { display: flex; gap: 8px; }
+    .cal-myqueue-btn-start { flex: 1; padding: 14px; border-radius: 16px; border: none; background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(27,75,138,.22); transition: opacity .15s ease; }
+    .cal-myqueue-btn-start:disabled { opacity: .4; cursor: default; box-shadow: none; }
+    .cal-myqueue-btn-clear { padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(15,23,42,.14); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* Dots de progreso en la pantalla de ejecución */
+    .cal-exec-dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 2px 0; min-height: 16px; }
+    .cal-exec-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(27,75,138,.15); transition: background .3s ease, transform .2s ease; }
+    .cal-exec-dot.done    { background: #16a34a; }
+    .cal-exec-dot.current { background: #1b4b8a; transform: scale(1.4); }
+
+    /* ── FASE 3: Vista previa de perfil y rutina ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .cal-profile-preview {
+      margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+      background: rgba(27,75,138,.04); border: 1px solid rgba(27,75,138,.12);
+      animation: fadeSlideDown .22s ease both;
+    }
+    .cal-profile-preview-goal { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.55; margin: 0 0 10px; }
+    .cal-profile-preview-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cal-profile-preview-tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(27,75,138,.08); border: 1px solid rgba(27,75,138,.14); color: #1b4b8a; }
+
+    .cal-routine-preview-title { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; margin-bottom: 10px; }
+    .cal-routine-preview-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+    .cal-routine-preview-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(15,23,42,.07); animation: fadeSlideDown .18s ease both; }
+    .cal-routine-preview-item-num { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 18px; text-align: center; }
+    .cal-routine-preview-item-name { flex: 1; font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .cal-routine-preview-item-dur { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .cal-routine-preview-total { font-size: 12px; color: var(--muted); text-align: right; padding-top: 2px; margin: 0; }
+
+    /* ── FASE 4A: Formulario de registro ── */
+    .cal-reg-form { display: flex; flex-direction: column; gap: 18px; }
+    .cal-reg-field { display: flex; flex-direction: column; gap: 7px; }
+    .cal-reg-label { font-size: 13px; font-weight: 700; color: var(--text); }
+    .cal-reg-sublabel { font-size: 12px; color: var(--muted); margin: -3px 0 0; }
+    .cal-reg-input {
+      padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid rgba(15,23,42,.14); background: var(--surface);
+      font-family: inherit; font-size: 14px; color: var(--text);
+    }
+    .cal-reg-input:focus { outline: none; border-color: #1b4b8a; }
+    .cal-reg-scale { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cal-reg-scale-btn {
+      flex: 1; min-width: 44px; padding: 10px 4px; border-radius: 12px;
+      border: 1.5px solid rgba(15,23,42,.14); background: var(--surface);
+      font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text);
+      cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .cal-reg-scale-btn span { font-size: 10px; font-weight: 500; color: var(--muted); line-height: 1.2; }
+    .cal-reg-scale-btn:hover { border-color: rgba(27,75,138,.35); }
+    .cal-reg-scale-btn.active { border-color: #1b4b8a; background: rgba(27,75,138,.08); color: #1b4b8a; }
+    .cal-reg-scale-btn.active span { color: #1b4b8a; }
+    .cal-reg-textarea {
+      padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid rgba(15,23,42,.14); background: var(--surface);
+      font-family: inherit; font-size: 14px; color: var(--text);
+      min-height: 80px; resize: vertical;
+    }
+    .cal-reg-textarea:focus { outline: none; border-color: #1b4b8a; }
+    .cal-reg-privacy { padding: 12px 14px; border-radius: 12px; background: rgba(27,75,138,.04); border: 1px solid rgba(27,75,138,.10); font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .cal-reg-save { width: 100%; padding: 15px; border-radius: 16px; border: none; background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(27,75,138,.22); }
+    .cal-reg-save:disabled { opacity: .4; cursor: default; box-shadow: none; }
+    .cal-reg-required { font-size: 11px; color: #b91c1c; display: none; }
+    .cal-reg-required.visible { display: block; }
+    .cal-reg-success { display: none; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.22); color: #15803d; font-size: 14px; font-weight: 600; }
+    .cal-reg-success.visible { display: flex; animation: fadeSlideDown .22s ease both; }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER INSTITUCIONAL -->
+  <header class="topbar" role="banner">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <span>&#x2708;&#xFE0E;</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Consultorio Dr. Pedro Nicolas Dagnino</div>
+          <div class="brand-sub">Bienestar · Calistenia funcional adaptada</div>
+        </div>
+      </div>
+      <div class="controls" role="group" aria-label="Controles">
+        <a class="btn btn-ghost" href="index.html" data-spa="0" aria-label="Ir al inicio">Inicio</a>
+        <button id="btnAminus" class="btn btn-ghost" type="button" aria-label="Reducir tamaño de texto">A-</button>
+        <button id="btnAplus"  class="btn btn-ghost" type="button" aria-label="Aumentar tamaño de texto">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA ONLINE -->
+  <div class="cal-online" role="status" aria-label="Módulo disponible">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="cal-online-text">Módulo disponible — sin necesidad de conexión durante los ejercicios</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="cal-hero" aria-labelledby="cal-h1">
+    <div class="wrap cal-hero-inner">
+      <div class="cal-hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="14" height="14">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/>
+          <circle cx="10" cy="10" r="8"/>
+        </svg>
+        Bienestar durante el tratamiento
+      </div>
+      <h1 id="cal-h1">Calistenia funcional adaptada</h1>
+      <p class="cal-hero-sub">Ejercicios progresivos para recuperar movilidad, fuerza y confianza en el movimiento.</p>
+      <div class="cal-hero-intro" aria-label="Introducción al módulo">
+        <p>El movimiento es una herramienta importante para mejorar la calidad de vida.</p>
+        <p>Cuando pasamos mucho tiempo sentados, tenemos sobrepeso, dolor crónico o poca actividad física, comenzar puede resultar difícil.</p>
+        <p>Esta sección propone ejercicios breves, progresivos y adaptables, inspirados en la organización de la calistenia funcional. No se trata de competir ni de alcanzar marcas. Se trata de recuperar movimiento, fortalecer el cuerpo y construir una rutina sostenible.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding-top:20px; padding-bottom:32px;">
+
+    <!-- AVISO DE SEGURIDAD -->
+    <section class="section cal-section" aria-label="Precauciones y seguridad">
+      <div class="cal-safety" role="note">
+        <div class="cal-safety-head">
+          <div class="cal-safety-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2" width="22" height="22">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <h2 class="cal-safety-title">Antes de comenzar</h2>
+        </div>
+        <p class="cal-safety-body">
+          Este módulo contiene ejercicios de baja intensidad diseñados para personas con sedentarismo, sobrepeso, rigidez articular o dolor crónico. No es un reemplazo de evaluación médica individual.
+        </p>
+        <ul class="cal-safety-body" style="margin:10px 0 0 18px; padding:0;">
+          <li>Consul&shy;tá con tu médico antes de iniciar actividad física si tenés enfermedades cardiovasculares no estabilizadas, problemas respiratorios, o caídas recientes.</li>
+          <li>Los psicofármacos pueden afectar el equilibrio, la presión arterial y la tolerancia al esfuerzo. Tomá esto en cuenta.</li>
+          <li>Podés detener cualquier ejercicio en cualquier momento, sin necesidad de completarlo.</li>
+          <li>La selección de un perfil es orientativa y no constituye una evaluación médica.</li>
+        </ul>
+        <div class="cal-safety-alarm" role="alert">
+          <strong>Interrumpí la actividad de inmediato</strong> y buscá asistencia si aparece: dolor en el pecho, dificultad respiratoria intensa, desmayo, mareo muy intenso o cualquier síntoma neurológico.
+        </div>
+      </div>
+    </section>
+
+    <div class="cal-divider"></div>
+
+    <!-- SELECTOR DE PERFIL -->
+    <section class="section cal-section" id="perfil" aria-labelledby="cal-perfil-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-perfil-title">¿Cuál es tu punto de partida?</h2>
+        <p class="cal-section-sub">Elegí el perfil que mejor describe tu situación actual. Esto orienta la selección de ejercicios más adecuados.</p>
+        <div class="cal-profiles" role="group" aria-label="Selector de perfil funcional">
+
+          <div class="cal-profile-card" role="button" tabindex="0" aria-pressed="false" data-profile="sedentarismo" aria-label="Sedentarismo prolongado">
+            <div class="cal-profile-check" aria-hidden="true">
+              <svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2.2" width="10" height="8"><polyline points="1,5 4.5,8.5 11,1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="cal-profile-icon prf-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" width="22" height="22">
+                <circle cx="12" cy="7" r="4"/>
+                <path stroke-linecap="round" d="M5 21v-2a7 7 0 0114 0v2"/>
+                <path stroke-linecap="round" d="M9 14l1 4h4l1-4"/>
+              </svg>
+            </div>
+            <p class="cal-profile-name">Sedentarismo prolongado</p>
+            <p class="cal-profile-desc">Poca actividad durante el día. Objetivo: recuperar movimiento cotidiano.</p>
+          </div>
+
+          <div class="cal-profile-card" role="button" tabindex="0" aria-pressed="false" data-profile="sobrepeso" aria-label="Sobrepeso y baja resistencia">
+            <div class="cal-profile-check" aria-hidden="true">
+              <svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2.2" width="10" height="8"><polyline points="1,5 4.5,8.5 11,1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="cal-profile-icon prf-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" width="22" height="22">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a9 9 0 100 18A9 9 0 0012 2z"/>
+                <path stroke-linecap="round" d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <path stroke-linecap="round" d="M9 10h.01M15 10h.01"/>
+              </svg>
+            </div>
+            <p class="cal-profile-name">Sobrepeso y baja resistencia</p>
+            <p class="cal-profile-desc">Poca tolerancia al esfuerzo. Objetivo: mejorar progresivamente.</p>
+          </div>
+
+          <div class="cal-profile-card" role="button" tabindex="0" aria-pressed="false" data-profile="rigidez" aria-label="Rigidez articular">
+            <div class="cal-profile-check" aria-hidden="true">
+              <svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2.2" width="10" height="8"><polyline points="1,5 4.5,8.5 11,1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="cal-profile-icon prf-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2" width="22" height="22">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M12 4l4 4-4 4M12 20l4-4-4-4"/>
+              </svg>
+            </div>
+            <p class="cal-profile-name">Rigidez articular</p>
+            <p class="cal-profile-desc">Movimiento limitado o doloroso. Objetivo: recuperar movilidad funcional.</p>
+          </div>
+
+          <div class="cal-profile-card" role="button" tabindex="0" aria-pressed="false" data-profile="dolor" aria-label="Dolor crónico">
+            <div class="cal-profile-check" aria-hidden="true">
+              <svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2.2" width="10" height="8"><polyline points="1,5 4.5,8.5 11,1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="cal-profile-icon prf-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" width="22" height="22">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5c0-4.142 3.358-7.5 7.5-7.5s7.5 3.358 7.5 7.5C19.5 15.642 12 21 12 21S4.5 15.642 4.5 10.5z"/>
+                <circle cx="12" cy="10.5" r="2.5" fill="rgba(109,40,217,.18)" stroke="#6d28d9"/>
+              </svg>
+            </div>
+            <p class="cal-profile-name">Dolor crónico</p>
+            <p class="cal-profile-desc">Dolor persistente que limita el movimiento. Objetivo: recuperar confianza funcional.</p>
+          </div>
+
+        </div>
+
+        <!-- Vista previa del perfil (FASE 3) -->
+        <div class="cal-profile-preview" id="profilePreview" hidden aria-live="polite">
+          <p class="cal-profile-preview-goal" id="profilePreviewGoal"></p>
+          <div class="cal-profile-preview-tags" id="profilePreviewTags"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SELECTOR DE DURACIÓN -->
+    <section class="section cal-section" id="duracion" aria-labelledby="cal-dur-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-dur-title">¿Cuánto tiempo tenés?</h2>
+        <p class="cal-section-sub">Podés empezar con 3 minutos. Cualquier duración cuenta.</p>
+        <div class="cal-durations" role="group" aria-label="Selector de duración de la rutina">
+          <button class="cal-dur-btn" type="button" data-dur="3" aria-pressed="false">
+            3 min<span>Inicio suave</span>
+          </button>
+          <button class="cal-dur-btn" type="button" data-dur="5" aria-pressed="false">
+            5 min<span>Recomendado</span>
+          </button>
+          <button class="cal-dur-btn" type="button" data-dur="10" aria-pressed="false">
+            10 min<span>Sesión completa</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTOR DE VOZ -->
+    <section class="section cal-section" id="voz" aria-labelledby="cal-voz-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-voz-title">Instructor de voz</h2>
+        <p class="cal-section-sub">Una voz guía cada ejercicio para que puedas realizarlo sin mirar la pantalla.</p>
+        <div class="cal-voice-panel" role="group" aria-label="Controles del instructor de voz">
+          <div class="cal-voice-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M17.95 6.05a8 8 0 010 11.9M9 9H6a1 1 0 00-1 1v4a1 1 0 001 1h3l4 4V5L9 9z"/>
+            </svg>
+            Instructor
+          </div>
+          <div class="cal-voice-toggle">
+            <label class="cal-voice-switch" aria-label="Activar instructor de voz">
+              <input type="checkbox" id="voiceToggle" checked aria-checked="true">
+              <span class="cal-voice-slider"></span>
+            </label>
+            <span class="cal-voice-on-label" id="voiceOnLabel" aria-live="polite">Activo</span>
+          </div>
+          <div class="cal-voice-speed" role="group" aria-label="Velocidad de la voz">
+            <span class="cal-voice-speed-label">Velocidad:</span>
+            <button class="cal-speed-btn" type="button" data-speed="0.78" aria-pressed="false">Lenta</button>
+            <button class="cal-speed-btn active" type="button" data-speed="0.90" aria-pressed="true">Normal</button>
+            <button class="cal-speed-btn" type="button" data-speed="1.05" aria-pressed="false">Rápida</button>
+            <button class="cal-voice-test" type="button" id="voiceTestBtn" aria-label="Escuchar voz de prueba">
+              Escuchar prueba
+            </button>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0; line-height:1.5;">
+          La voz usa el sistema de tu dispositivo. La calidad puede variar según el celular o computadora. En iPhone el sonido es notablemente mejor.
+        </p>
+      </div>
+    </section>
+
+    <!-- VISTA PREVIA DE RUTINA (FASE 3) -->
+    <div id="routinePreviewWrap" hidden>
+      <div class="cal-divider"></div>
+      <section class="section cal-section" aria-labelledby="cal-rp-title">
+        <div class="section-card">
+          <h2 class="cal-section-title" id="cal-rp-title" style="font-size:17px">Rutina seleccionada</h2>
+          <p class="cal-section-sub" id="routinePreviewSubtitle"></p>
+          <div class="cal-routine-preview-title">Secuencia de ejercicios</div>
+          <div class="cal-routine-preview-list" id="routinePreviewList"></div>
+          <p class="cal-routine-preview-total" id="routinePreviewTotal"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTÓN COMENZAR -->
+    <section class="section cal-section" id="comenzar">
+      <button class="cal-cta" type="button" id="btnComenzar" disabled aria-label="Comenzar rutina seleccionada">
+        Comenzar rutina
+        <div class="cal-cta-sub">Seleccioná perfil y duración para activar</div>
+      </button>
+      <div class="cal-cta-warning" id="ctaWarning" role="alert">
+        Elegí un perfil funcional y una duración antes de comenzar.
+      </div>
+    </section>
+
+    <div class="cal-divider"></div>
+
+    <!-- BIBLIOTECA DE EJERCICIOS -->
+    <section class="section cal-section" id="biblioteca" aria-labelledby="cal-bib-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-bib-title">Biblioteca de movimientos</h2>
+        <p class="cal-section-sub">Todos los ejercicios disponibles, organizados por grupo. Cada uno incluye instrucciones paso a paso, variantes y guía de voz.</p>
+
+        <!-- Tabs de grupo -->
+        <div class="cal-group-tabs" role="tablist" aria-label="Grupos de ejercicios">
+          <button class="cal-tab active" type="button" role="tab" aria-selected="true" data-group="A" aria-controls="group-A">
+            <span class="cal-tab-dot" style="background:#0284c7;" aria-hidden="true"></span>
+            Movilidad
+          </button>
+          <button class="cal-tab" type="button" role="tab" aria-selected="false" data-group="B" aria-controls="group-B">
+            <span class="cal-tab-dot" style="background:#15803d;" aria-hidden="true"></span>
+            Activación
+          </button>
+          <button class="cal-tab" type="button" role="tab" aria-selected="false" data-group="C" aria-controls="group-C">
+            <span class="cal-tab-dot" style="background:#9a5a1a;" aria-hidden="true"></span>
+            Fortalecimiento
+          </button>
+          <button class="cal-tab" type="button" role="tab" aria-selected="false" data-group="D" aria-controls="group-D">
+            <span class="cal-tab-dot" style="background:#6d28d9;" aria-hidden="true"></span>
+            Recuperación
+          </button>
+        </div>
+
+        <!-- Grupo A — Movilidad articular -->
+        <div class="cal-exercise-grid" id="group-A" role="tabpanel" aria-label="Grupo A: Movilidad articular">
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0116 0m-4-4l4 4-4 4"/></svg>
+            </div>
+            <p class="cal-ex-name">Movilidad suave de hombros</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado o de pie</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="hombros">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path stroke-linecap="round" d="M12 20v-8m-4 4h8M6 8c0-3.314 2.686-6 6-6s6 2.686 6 6"/></svg>
+            </div>
+            <p class="cal-ex-name">Flexión y extensión de tobillos</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="tobillos">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="6" r="3"/><path stroke-linecap="round" d="M12 9v3m-2 4h4"/></svg>
+            </div>
+            <p class="cal-ex-name">Movilidad cervical controlada</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">45 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="cervical">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path stroke-linecap="round" d="M9 18v-7a3 3 0 016 0v7M6 10v2m12-2v2"/></svg>
+            </div>
+            <p class="cal-ex-name">Flexión y extensión de rodillas</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="rodillas">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-a" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path stroke-linecap="round" d="M12 3v3M6.343 6.343l2.121 2.121M3 12h3m2.343 5.657l2.121-2.121M12 21v-3m5.657-2.343l-2.121-2.121M21 12h-3m-2.343-5.657l-2.121 2.121"/></svg>
+            </div>
+            <p class="cal-ex-name">Movilidad de caderas</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado o de pie</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="caderas">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo B — Activación (oculto por defecto) -->
+        <div class="cal-exercise-grid" id="group-B" role="tabpanel" aria-label="Grupo B: Activación funcional" hidden>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <p class="cal-ex-name">Marcha suave en el lugar</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">De pie</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="marcha_lugar">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" d="M9 18v-6m6 0v6M5 10h14M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>
+            </div>
+            <p class="cal-ex-name">Marcha sentado</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="marcha_sentado">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" d="M12 20V4m-4 4l4-4 4 4"/></svg>
+            </div>
+            <p class="cal-ex-name">Elevación alternada de talones</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">De pie con apoyo</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="talones_alt">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7 7 7M5 19l7-7 7 7"/></svg>
+            </div>
+            <p class="cal-ex-name">Sentarse y levantarse de silla</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Silla estable</span>
+              <span class="cal-ex-chip">5 reps</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="silla">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <p class="cal-ex-name">Caminata breve</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Interior o exterior</span>
+              <span class="cal-ex-chip">2–5 min</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="caminata">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo C — Fortalecimiento (oculto por defecto) -->
+        <div class="cal-exercise-grid" id="group-C" role="tabpanel" aria-label="Grupo C: Fortalecimiento inicial" hidden>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2"><path stroke-linecap="round" d="M9 7v10M15 7v10M6 12h12"/></svg>
+            </div>
+            <p class="cal-ex-name">Empujes contra la pared</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">De pie</span>
+              <span class="cal-ex-chip">8–10 reps</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="empujes">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2"><path stroke-linecap="round" d="M12 20V8m0 0l-4 4m4-4l4 4"/></svg>
+            </div>
+            <p class="cal-ex-name">Extensión de rodilla sentado</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">8 reps por pierna</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="ext_rodilla">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2"><path stroke-linecap="round" d="M5 20l7-14 7 14M8 14h8"/></svg>
+            </div>
+            <p class="cal-ex-name">Elevación de talones con apoyo</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">De pie con apoyo</span>
+              <span class="cal-ex-chip">10 reps</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="talones_apoyo">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2"><circle cx="12" cy="5" r="3"/><path stroke-linecap="round" d="M4 10h4l2 5h4l2-5h4"/></svg>
+            </div>
+            <p class="cal-ex-name">Movimientos funcionales de brazos</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado o de pie</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="brazos_func">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-c" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" d="M12 20H5a2 2 0 01-2-2V6a2 2 0 012-2h5"/></svg>
+            </div>
+            <p class="cal-ex-name">Activación postural suave</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">45 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="postural">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo D — Recuperación (oculto por defecto) -->
+        <div class="cal-exercise-grid" id="group-D" role="tabpanel" aria-label="Grupo D: Recuperación" hidden>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-7 7c0 4 7 13 7 13s7-9 7-13a7 7 0 00-7-7z"/></svg>
+            </div>
+            <p class="cal-ex-name">Movilidad suave posterior</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado o de pie</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="movilidad_post">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path stroke-linecap="round" d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>
+            </div>
+            <p class="cal-ex-name">Relajación muscular</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Sentado</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="relajacion">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path stroke-linecap="round" d="M12 4v16M4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8-8-3.582-8-8z"/></svg>
+            </div>
+            <p class="cal-ex-name">Respiración cómoda</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Cualquier posición</span>
+              <span class="cal-ex-chip">60 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="respiracion">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l3 3 5-5M19 7l-7 7-3-3"/></svg>
+            </div>
+            <p class="cal-ex-name">Recuperación de la respiración</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">De pie o sentado</span>
+              <span class="cal-ex-chip">90 seg</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="recuperacion_resp">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+          <div class="cal-ex-card">
+            <div class="cal-ex-icon grp-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+            </div>
+            <p class="cal-ex-name">Observación de fatiga y molestias</p>
+            <div class="cal-ex-meta">
+              <span class="cal-ex-chip">Reposo</span>
+              <span class="cal-ex-chip">1–2 min</span>
+              <span class="cal-ex-chip" style="background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.18);color:#6d28d9">Colchoneta</span>
+            </div>
+            <div class="cal-ex-actions">
+              <button class="cal-ex-btn primary" type="button" data-ex="fatiga">Ver ejercicio</button>
+              <button class="cal-ex-btn" type="button">+ Rutina</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="cal-divider"></div>
+
+    <!-- RUTINA PERSONALIZADA (FASE 2D) -->
+    <section class="section cal-section" id="rutina" aria-labelledby="cal-ej-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-ej-title">Mi rutina personalizada</h2>
+        <p class="cal-section-sub">Agregá ejercicios desde la biblioteca usando el botón <strong>+ Rutina</strong> para crear tu propia secuencia.</p>
+
+        <div class="cal-myqueue-counter" id="myQueueCounter" aria-live="polite">Sin ejercicios agregados</div>
+
+        <div class="cal-myqueue-empty" id="myQueueEmpty">
+          <div class="cal-myqueue-empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 7h6m-3-3v6" stroke="#1b4b8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Todavía no agregaste ejercicios.<br>Explorá la biblioteca y usá el botón <strong>+ Rutina</strong>.</span>
+        </div>
+
+        <ul class="cal-myqueue-list" id="myQueueList" hidden aria-label="Ejercicios en mi rutina personalizada"></ul>
+
+        <div class="cal-myqueue-actions">
+          <button class="cal-myqueue-btn-start" id="myQueueStart" disabled aria-label="Comenzar mi rutina personalizada">
+            Comenzar mi rutina
+          </button>
+          <button class="cal-myqueue-btn-clear" id="myQueueClear" hidden aria-label="Vaciar mi rutina">
+            Vaciar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="cal-divider"></div>
+
+    <!-- REGISTRO DE ACTIVIDAD (FASE 4A) -->
+    <section class="section cal-section" id="registro" aria-labelledby="cal-reg-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-reg-title">Registro de actividad</h2>
+        <p class="cal-section-sub">Registrá cómo te sentiste después de cada sesión. Los datos se guardan solo en tu dispositivo.</p>
+
+        <div id="regSuccess" class="cal-reg-success" role="status" aria-live="polite">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="8" stroke="#16a34a" stroke-width="1.6" fill="rgba(34,197,94,.12)"/>
+            <path d="M5.5 9l2.5 2.5 4.5-5" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Sesión guardada correctamente.
+        </div>
+
+        <form class="cal-reg-form" id="regForm" novalidate>
+
+          <div class="cal-reg-field">
+            <label class="cal-reg-label" for="regDate">Fecha</label>
+            <input type="date" class="cal-reg-input" id="regDate" required aria-required="true">
+          </div>
+
+          <div class="cal-reg-field">
+            <label class="cal-reg-label" for="regRoutine">Rutina realizada</label>
+            <select class="cal-reg-input" id="regRoutine" aria-required="true">
+              <option value="">— Seleccioná —</option>
+              <option value="sedentarismo">Sedentarismo prolongado</option>
+              <option value="sobrepeso">Sobrepeso y baja resistencia</option>
+              <option value="rigidez">Rigidez articular</option>
+              <option value="dolor">Dolor crónico</option>
+              <option value="personalizada">Rutina personalizada</option>
+            </select>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="dur-label">Duración aproximada</span>
+            <div class="cal-reg-scale" role="group" aria-labelledby="dur-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="dur" data-val="3">3 min<span>Inicio</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="dur" data-val="5">5 min<span>Media</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="dur" data-val="10">10 min<span>Completa</span></button>
+            </div>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="effort-label">Esfuerzo percibido <span style="color:#b91c1c">*</span></span>
+            <p class="cal-reg-sublabel">¿Qué tan intenso te resultó el ejercicio?</p>
+            <div class="cal-reg-scale" role="group" aria-labelledby="effort-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="effort" data-val="1">1<span>Muy suave</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="effort" data-val="2">2<span>Suave</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="effort" data-val="3">3<span>Moderado</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="effort" data-val="4">4<span>Algo intenso</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="effort" data-val="5">5<span>Muy intenso</span></button>
+            </div>
+            <span class="cal-reg-required" id="effortRequired">Seleccioná el esfuerzo percibido para continuar.</span>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="pb-label">Dolor o molestia antes del ejercicio</span>
+            <p class="cal-reg-sublabel">0 = sin dolor · 5 = dolor intenso</p>
+            <div class="cal-reg-scale" role="group" aria-labelledby="pb-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="0">0<span>Sin dolor</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="1">1</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="2">2</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="3">3</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="4">4</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painBefore" data-val="5">5<span>Intenso</span></button>
+            </div>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="pa-label">Dolor o molestia después del ejercicio</span>
+            <p class="cal-reg-sublabel">0 = sin dolor · 5 = dolor intenso</p>
+            <div class="cal-reg-scale" role="group" aria-labelledby="pa-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="0">0<span>Sin dolor</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="1">1</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="2">2</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="3">3</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="4">4</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="painAfter" data-val="5">5<span>Intenso</span></button>
+            </div>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="fat-label">Fatiga después del ejercicio</span>
+            <p class="cal-reg-sublabel">1 = sin fatiga · 5 = fatiga importante</p>
+            <div class="cal-reg-scale" role="group" aria-labelledby="fat-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="fatigue" data-val="1">1<span>Sin fatiga</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="fatigue" data-val="2">2</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="fatigue" data-val="3">3</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="fatigue" data-val="4">4</button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="fatigue" data-val="5">5<span>Importante</span></button>
+            </div>
+          </div>
+
+          <div class="cal-reg-field">
+            <span class="cal-reg-label" id="diz-label">Mareos o inestabilidad</span>
+            <div class="cal-reg-scale" role="group" aria-labelledby="diz-label">
+              <button type="button" class="cal-reg-scale-btn" data-scale="dizziness" data-val="no">No<span>Sin mareos</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="dizziness" data-val="leve">Leve<span>Pasajero</span></button>
+              <button type="button" class="cal-reg-scale-btn" data-scale="dizziness" data-val="si">Sí<span>Persistente</span></button>
+            </div>
+          </div>
+
+          <div class="cal-reg-field">
+            <label class="cal-reg-label" for="regNotes">Observaciones personales</label>
+            <textarea class="cal-reg-textarea" id="regNotes" placeholder="¿Algo que quieras recordar sobre esta sesión?" maxlength="500" aria-multiline="true"></textarea>
+          </div>
+
+          <div class="cal-reg-privacy" role="note">
+            Los datos se guardan únicamente en este dispositivo mediante almacenamiento local del navegador. No se envían a ningún servidor. No son una historia clínica oficial.
+            <br><a href="#" id="regDeleteAll" style="color:#b91c1c;font-weight:600;text-decoration:none;">Eliminar todos los registros guardados</a>
+          </div>
+
+          <button type="button" class="cal-reg-save" id="regSave">Guardar registro</button>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- PLANIFICADOR SEMANAL (placeholder FASE 5) -->
+    <section class="section cal-section" id="planificador" aria-labelledby="cal-plan-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-plan-title">Planificador semanal</h2>
+        <p class="cal-section-sub">Organizá tus sesiones de la semana y exportalas a Google Calendar o descargalas como archivo de agenda.</p>
+        <div class="cal-coming-soon" role="img" aria-label="Planificador semanal en desarrollo">
+          <div class="cal-coming-soon-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" width="22" height="22">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+              <path stroke-linecap="round" d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+            </svg>
+          </div>
+          <p><strong>Planificador semanal con exportación a Google Calendar y archivo .ics.</strong><br>Disponible en la próxima actualización (FASE 5–6).</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cal-divider"></div>
+
+    <!-- RECURSOS RELACIONADOS -->
+    <section class="section cal-section" id="recursos" aria-labelledby="cal-rec-title">
+      <div class="section-card">
+        <h2 class="cal-section-title" id="cal-rec-title">Recursos relacionados</h2>
+        <p class="cal-section-sub">Otros materiales del consultorio que pueden complementar este módulo.</p>
+        <div class="cal-resources">
+          <a href="dolor-cronico.html" class="cal-resource-link" aria-label="Dolor crónico — guía completa">
+            <div class="cal-resource-icon" style="background:rgba(109,40,217,.10);" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" d="M4.5 10.5c0-4.142 3.358-7.5 7.5-7.5s7.5 3.358 7.5 7.5C19.5 15.642 12 21 12 21S4.5 15.642 4.5 10.5z"/>
+              </svg>
+            </div>
+            <span>Dolor crónico</span>
+            <span class="cal-resource-arrow" aria-hidden="true">
+              <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5h7M9 4.5l3 3-3 3"/></svg>
+            </span>
+          </a>
+          <a href="respiracion-guiada.html" class="cal-resource-link" aria-label="Respiración guiada — ejercicio">
+            <div class="cal-resource-icon" style="background:rgba(14,165,233,.10);" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" d="M12 4v16M4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8-8-3.582-8-8z"/>
+              </svg>
+            </div>
+            <span>Respiración guiada</span>
+            <span class="cal-resource-arrow" aria-hidden="true">
+              <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5h7M9 4.5l3 3-3 3"/></svg>
+            </span>
+          </a>
+          <a href="sueno.html" class="cal-resource-link" aria-label="Higiene del sueño">
+            <div class="cal-resource-icon" style="background:rgba(34,197,94,.10);" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+              </svg>
+            </div>
+            <span>Higiene del sueno</span>
+            <span class="cal-resource-arrow" aria-hidden="true">
+              <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5h7M9 4.5l3 3-3 3"/></svg>
+            </span>
+          </a>
+          <a href="psicofarmacos.html" class="cal-resource-link" aria-label="Psicofármacos — información general">
+            <div class="cal-resource-icon" style="background:rgba(196,122,43,.12);" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#9a5a1a" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9l-6-6z"/><path d="M9 3v6h6"/>
+              </svg>
+            </div>
+            <span>Psicofármacos</span>
+            <span class="cal-resource-arrow" aria-hidden="true">
+              <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5h7M9 4.5l3 3-3 3"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA TURNOS -->
+    <section class="section">
+      <div class="section-card hint-bg">
+        <div class="cal-turnos-cta">
+          <div>
+            <h3 class="card-title" style="margin:0 0 4px;">¿Necesitás orientación personalizada?</h3>
+            <p>El movimiento es un complemento del tratamiento. Para ajustar estos ejercicios a tu situación particular, coordiná una consulta.</p>
+          </div>
+          <a class="btn-primary" href="turnos.html" data-spa="0" style="white-space:nowrap; flex-shrink:0;">Central de Turnos</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE DETALLE DE EJERCICIO (FASE 2B) -->
+  <div class="cal-modal-overlay" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalExTitle" hidden>
+    <div class="cal-modal" role="document">
+
+      <div class="cal-modal-handle" aria-hidden="true">
+        <div class="cal-modal-handle-bar"></div>
+      </div>
+
+      <div class="cal-modal-head">
+        <div class="cal-modal-head-icon grp-a" id="modalExIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="modalExIconSvg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0116 0m-4-4l4 4-4 4"/>
+          </svg>
+        </div>
+        <div class="cal-modal-head-text">
+          <h3 class="cal-modal-title" id="modalExTitle">Ejercicio</h3>
+          <div class="cal-modal-group-badge">
+            <span class="cal-modal-group-dot" id="modalGroupDot" style="background:#0284c7"></span>
+            <span id="modalGroupLabel">Grupo A — Movilidad articular</span>
+          </div>
+        </div>
+        <button class="cal-modal-close" id="modalClose" aria-label="Cerrar detalle del ejercicio">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16">
+            <path stroke-linecap="round" d="M5 5l10 10M15 5l-10 10"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cal-modal-body">
+
+        <p class="cal-modal-steps-title" style="margin-bottom:10px;">Elegí tu variante</p>
+        <div class="cal-variant-tabs" id="variantTabs" role="group" aria-label="Variantes del ejercicio">
+          <button class="cal-variant-btn active" type="button" data-variant="sentado" aria-pressed="true">
+            Sentado<span>En silla</span>
+          </button>
+          <button class="cal-variant-btn" type="button" data-variant="de_pie" aria-pressed="false">
+            De pie<span>Con apoyo</span>
+          </button>
+          <button class="cal-variant-btn" type="button" data-variant="colchoneta" aria-pressed="false">
+            En colchoneta<span>Acostado</span>
+          </button>
+          <button class="cal-variant-btn" type="button" data-variant="reducida" aria-pressed="false">
+            Movilidad<span>Reducida</span>
+          </button>
+        </div>
+
+        <div class="cal-variant-desc" id="variantDesc" aria-live="polite">
+          Seleccioná una variante para ver las instrucciones.
+        </div>
+
+        <p class="cal-modal-steps-title">Pasos</p>
+        <ol class="cal-steps-list" id="modalStepsList" aria-label="Pasos del ejercicio">
+        </ol>
+
+        <div class="cal-modal-precaution" id="modalPrecaution" role="note">
+          <strong>Precaución:</strong> <span id="modalPrecautionText"></span>
+        </div>
+
+      </div>
+
+      <div class="cal-modal-actions">
+        <button class="cal-modal-btn-start" type="button" id="modalBtnStart">
+          Comenzar este ejercicio
+        </button>
+        <button class="cal-modal-btn-add" type="button" id="modalBtnAdd" aria-label="Agregar a mi rutina">
+          + Rutina
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PANTALLA DE EJECUCIÓN (FASE 2C) -->
+  <div class="cal-exec-overlay" id="execOverlay" role="dialog" aria-modal="true" aria-label="Pantalla de ejercicio en curso" hidden aria-hidden="true">
+
+    <div class="cal-exec-topbar">
+      <div class="cal-exec-title-block">
+        <div class="cal-exec-label" id="execLabel">Ejercicio 1 de 1</div>
+        <h2 class="cal-exec-name" id="execName">Ejercicio</h2>
+      </div>
+      <button class="cal-exec-close" id="execClose" aria-label="Finalizar rutina">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cal-exec-body">
+
+      <!-- Estado: ejercicio activo -->
+      <div id="execStateExercise">
+        <div class="cal-exec-timer-wrap">
+          <div class="cal-exec-ring">
+            <svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
+              <circle class="cal-exec-ring-bg" cx="70" cy="70" r="60" fill="none" stroke-width="8"/>
+              <circle class="cal-exec-ring-fg" id="execRingFg" cx="70" cy="70" r="60" fill="none" stroke-width="8"
+                stroke-dasharray="377" stroke-dashoffset="0"/>
+            </svg>
+            <div class="cal-exec-ring-text">
+              <span class="cal-exec-secs" id="execSecs" aria-live="polite" aria-atomic="true">30</span>
+              <span class="cal-exec-secs-label">seg</span>
+            </div>
+          </div>
+          <div class="cal-exec-step-counter" id="execStepCounter" aria-live="polite">Paso 1 de 5</div>
+        </div>
+
+        <div class="cal-exec-dots" id="execDots" aria-hidden="true"></div>
+
+        <div class="cal-exec-variant-badge" id="execVariantBadge">Sentado</div>
+
+        <div class="cal-exec-instruction">
+          <div class="cal-exec-instr-step" id="execInstrLabel">Paso 1</div>
+          <p class="cal-exec-instr-text" id="execInstrText"></p>
+        </div>
+
+        <div class="cal-exec-routine-progress">
+          <div class="cal-exec-routine-bar-wrap">
+            <div class="cal-exec-routine-bar" id="execRoutineBar" style="width:0%"></div>
+          </div>
+          <div class="cal-exec-routine-label">
+            <span id="execRoutinePos">Ejercicio 1 de 5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado: descanso -->
+      <div id="execStateRest" hidden>
+        <div class="cal-exec-rest">
+          <div class="cal-exec-rest-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9a9 9 0 0 1 0 18z" stroke="#16a34a" stroke-width="1.6" fill="rgba(34,197,94,.12)"/>
+              <path d="M12 7v5l3 3" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cal-exec-rest-secs" id="execRestSecs" aria-live="polite" aria-atomic="true">8</div>
+          <div class="cal-exec-rest-label">Descanso</div>
+          <div class="cal-exec-rest-next" id="execRestNext">Siguiente: —</div>
+        </div>
+      </div>
+
+      <!-- Estado: fin de rutina -->
+      <div id="execStateEnd" hidden>
+        <div class="cal-exec-end">
+          <div class="cal-exec-end-icon">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="17" stroke="#16a34a" stroke-width="1.6" fill="rgba(34,197,94,.12)"/>
+              <path d="M11 18.5l5 5 9-10" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="cal-exec-end-title">Rutina completada</h2>
+          <p class="cal-exec-end-sub">Tomá un momento para observar cómo se siente tu cuerpo.</p>
+          <div class="cal-exec-end-stats">
+            <div class="cal-exec-end-stat">
+              <div class="cal-exec-end-stat-num" id="endStatEjercicios">0</div>
+              <div class="cal-exec-end-stat-label">Ejercicios</div>
+            </div>
+            <div class="cal-exec-end-stat">
+              <div class="cal-exec-end-stat-num" id="endStatMin">0</div>
+              <div class="cal-exec-end-stat-label">Minutos</div>
+            </div>
+          </div>
+          <button class="cal-exec-end-close" id="execEndClose">Cerrar</button>
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <div class="cal-exec-controls" id="execControls">
+        <button class="cal-exec-btn cal-exec-btn-pause" id="execBtnPause">Pausar</button>
+        <button class="cal-exec-btn cal-exec-btn-next"  id="execBtnNext">Siguiente</button>
+        <button class="cal-exec-btn cal-exec-btn-finish" id="execBtnFinish">Finalizar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER INSTITUCIONAL -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="aviso-legal.html" data-spa="0">Aviso legal</a>
+        <span>·</span>
+        <a href="temas-salud-mental.html" data-spa="0">Temas de Salud Mental</a>
+        <span>·</span>
+        <a href="index.html" data-spa="0">Inicio</a>
+        <span>·</span>
+        <a href="https://g.page/r/CVsCzoS0tE9REBI/review" target="_blank" rel="noopener">Publicar reseña</a>
+      </div>
+      <div class="footer-copy">© Consultorio Dr. Pedro Nicolas Dagnino</div>
+    </div>
+  </footer>
+
+  <!-- JS ecosistema -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/spa.js"></script>
+  <script src="assets/js/app.js?v=1"></script>
+
+  <!-- JS del módulo -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Escala de texto (A+ / A-) ───────────────────────────── */
+    const SCALE_KEY = 'textScale';
+    const SCALES = [0.85, 1, 1.12, 1.25];
+    let scaleIdx = 1;
+    try {
+      const saved = parseFloat(localStorage.getItem(SCALE_KEY));
+      if (!isNaN(saved)) {
+        const idx = SCALES.indexOf(saved);
+        if (idx !== -1) scaleIdx = idx;
+        else document.documentElement.style.setProperty('--text-scale', saved);
+      }
+    } catch (_) {}
+
+    function applyScale(idx) {
+      scaleIdx = Math.max(0, Math.min(SCALES.length - 1, idx));
+      document.documentElement.style.setProperty('--text-scale', SCALES[scaleIdx]);
+      try { localStorage.setItem(SCALE_KEY, SCALES[scaleIdx]); } catch (_) {}
+    }
+    applyScale(scaleIdx);
+
+    document.getElementById('btnAminus').addEventListener('click', () => applyScale(scaleIdx - 1));
+    document.getElementById('btnAplus').addEventListener('click',  () => applyScale(scaleIdx + 1));
+
+    /* ── Selector de perfil ───────────────────────────────────── */
+    const profileCards = document.querySelectorAll('.cal-profile-card');
+    let selectedProfile = null;
+
+    profileCards.forEach(card => {
+      card.addEventListener('click', () => selectProfile(card));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectProfile(card);
+        }
+      });
+    });
+
+    function selectProfile(card) {
+      profileCards.forEach(c => {
+        c.classList.remove('selected');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      card.classList.add('selected');
+      card.setAttribute('aria-pressed', 'true');
+      selectedProfile = card.dataset.profile;
+      updateCTA();
+    }
+
+    /* ── Selector de duración ─────────────────────────────────── */
+    const durBtns = document.querySelectorAll('.cal-dur-btn');
+    let selectedDur = null;
+
+    durBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        durBtns.forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+        selectedDur = btn.dataset.dur;
+        updateCTA();
+      });
+    });
+
+    /* ── Botón Comenzar ───────────────────────────────────────── */
+    const btnComenzar = document.getElementById('btnComenzar');
+    const ctaWarning  = document.getElementById('ctaWarning');
+    const ctaSub = btnComenzar.querySelector('.cal-cta-sub');
+
+    function updateCTA() {
+      const ready = selectedProfile && selectedDur;
+      btnComenzar.disabled = !ready;
+      if (selectedProfile) renderProfilePreview(selectedProfile);
+      if (ready) {
+        const profileNames = {
+          sedentarismo: 'Sedentarismo',
+          sobrepeso: 'Sobrepeso y baja resistencia',
+          rigidez: 'Rigidez articular',
+          dolor: 'Dolor crónico',
+        };
+        ctaSub.textContent = profileNames[selectedProfile] + ' — ' + selectedDur + ' min';
+        ctaWarning.classList.remove('visible');
+        renderRoutinePreview(selectedProfile, parseInt(selectedDur, 10));
+      } else {
+        ctaSub.textContent = 'Seleccioná perfil y duración para activar';
+        const wrap = document.getElementById('routinePreviewWrap');
+        if (wrap) wrap.hidden = true;
+      }
+    }
+
+    btnComenzar.addEventListener('click', () => {
+      if (!selectedProfile || !selectedDur) {
+        ctaWarning.classList.add('visible');
+        return;
+      }
+      voiceUnlocked = true;
+      startRoutineExec(selectedProfile, parseInt(selectedDur, 10));
+    });
+
+    /* ── Tabs de la biblioteca ────────────────────────────────── */
+    const tabs    = document.querySelectorAll('.cal-tab');
+    const groups  = document.querySelectorAll('[id^="group-"]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetGroup = tab.dataset.group;
+
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        groups.forEach(g => {
+          if (g.id === 'group-' + targetGroup) {
+            g.removeAttribute('hidden');
+          } else {
+            g.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    /* ── Instructor de voz ────────────────────────────────────── */
+    let voiceEnabled  = true;
+    let voiceUnlocked = false;
+    let voiceRate     = 0.90;
+    let voiceObj      = null;
+
+    const voiceToggle  = document.getElementById('voiceToggle');
+    const voiceLabel   = document.getElementById('voiceOnLabel');
+    const speedBtns    = document.querySelectorAll('.cal-speed-btn');
+    const voiceTestBtn = document.getElementById('voiceTestBtn');
+
+    /* Elegir la mejor voz en español disponible en el sistema */
+    function pickVoice() {
+      if (!window.speechSynthesis) return null;
+      const all = speechSynthesis.getVoices();
+      const esAR = all.find(v => v.lang === 'es-AR');
+      const esES = all.find(v => v.lang === 'es-ES');
+      const esAny = all.find(v => v.lang.startsWith('es'));
+      return esAR || esES || esAny || null;
+    }
+
+    /* Esperar a que las voces carguen (Chrome las carga de forma asíncrona) */
+    if (window.speechSynthesis) {
+      speechSynthesis.addEventListener('voiceschanged', () => { voiceObj = pickVoice(); });
+      voiceObj = pickVoice();
+    }
+
+    function hablar(texto) {
+      if (!voiceEnabled || !voiceUnlocked) return;
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang  = 'es-AR';
+      u.rate  = voiceRate;
+      u.pitch = 1.0;
+      if (voiceObj) u.voice = voiceObj;
+      speechSynthesis.speak(u);
+    }
+
+    voiceToggle.addEventListener('change', () => {
+      voiceEnabled = voiceToggle.checked;
+      voiceLabel.textContent = voiceEnabled ? 'Activo' : 'Silenciado';
+      if (!voiceEnabled && window.speechSynthesis) speechSynthesis.cancel();
+    });
+
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        voiceRate = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    /* Botón de prueba de voz — desbloquea audio en iOS en el primer toque */
+    voiceTestBtn.addEventListener('click', () => {
+      voiceUnlocked = true;
+      const v = voiceEnabled;
+      voiceEnabled = true;
+      hablar('Hola. Soy tu instructor de voz. Te voy a guiar durante los ejercicios. Cuando estés listo, comenzamos.');
+      voiceEnabled = v;
+    });
+
+    /* ══════════════════════════════════════════════════════════
+       DATOS — Biblioteca de ejercicios (FASE 2A)
+    ══════════════════════════════════════════════════════════ */
+    const EXERCISES = {
+
+      /* ── GRUPO A — Movilidad articular ── */
+      hombros: {
+        id: 'hombros', name: 'Movilidad suave de hombros', group: 'A', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate cómodamente. Dejá los brazos caer a los costados, hombros sueltos.', voice: 'Empezamos. Sentate cómodamente, hombros sueltos, brazos a los costados.' },
+          { sec: 10, text: 'Subí los hombros lentamente hacia las orejas. Sin forzar.', voice: 'Ahora subí los hombros hacia las orejas, despacio. Sin apuro.' },
+          { sec: 10, text: 'Mantené arriba 2 segundos, luego bajá despacio.', voice: 'Mantenés dos segundos... y bajás despacio. Muy bien.' },
+          { sec: 10, text: 'Hacé 3 círculos lentos con los hombros hacia atrás.', voice: 'Círculos hacia atrás. Uno... dos... tres.' },
+          { sec: 10, text: 'Ahora 3 círculos hacia adelante.', voice: 'Ahora hacia adelante. Uno... dos... tres.' },
+          { sec: 10, text: 'Terminamos. Hombros bajos y sueltos. Respirá tranquilo.', voice: 'Terminamos. Dejá caer los hombros y respirá con calma.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable, espalda apoyada, pies en el suelo. Manos sobre los muslos.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie junto a una pared o respaldo. Rodillas ligeramente flexionadas.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, brazos a los costados. Los movimientos de hombros se realizan igual. La gravedad ayuda a relajar la zona.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Un solo hombro a la vez. Rango mínimo, siempre dentro del límite de comodidad.' },
+        },
+        precaution: 'Evitá si tenés dolor agudo en el hombro o lesión reciente. No forzar el rango de movimiento.',
+      },
+
+      tobillos: {
+        id: 'tobillos', name: 'Flexión y extensión de tobillos', group: 'A', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate con la espalda apoyada. Levantá suavemente un pie del suelo.', voice: 'Empezamos con los tobillos. Levantá suavemente un pie, dejando la pierna extendida.' },
+          { sec: 10, text: 'Doblá el tobillo llevando los dedos hacia arriba. Luego estiralos hacia abajo. Lento.', voice: 'Dedos hacia arriba... y hacia abajo. Movimiento suave y controlado.' },
+          { sec: 10, text: 'Seguí alternando. 5 veces hacia arriba y abajo.', voice: 'Seguís. Cinco veces en total.' },
+          { sec: 10, text: 'Ahora hacé 3 círculos lentos con ese tobillo.', voice: 'Ahora círculos lentos con el tobillo. Tres veces.' },
+          { sec: 10, text: 'Apoyá ese pie y levantá el otro. Repetí el movimiento.', voice: 'Cambiamos de pie. Lo mismo con el otro tobillo.' },
+          { sec: 10, text: 'Terminamos. Ambos pies en el suelo. Respirá tranquilo.', voice: 'Muy bien. Ambos pies en el suelo. Respirá tranquilo.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla, con la pierna extendida o levemente levantada. Es la posición más cómoda para este ejercicio.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'Apoyado en una pared. Levantá levemente un talón del suelo.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, piernas extendidas. Realizá los movimientos de tobillo con ambos pies al mismo tiempo o en alternancia.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Solo movimientos pequeños, sin elevar la pierna. Ambos pies en el suelo, doblando el tobillo mínimamente.' },
+        },
+        precaution: 'Si tenés inflamación o lesión reciente en el tobillo, consultá antes de realizar este ejercicio.',
+      },
+
+      cervical: {
+        id: 'cervical', name: 'Movilidad cervical controlada', group: 'A', totalSec: 45,
+        steps: [
+          { sec: 8, text: 'Sentate derecho, hombros relajados. Mirá al frente.', voice: 'Empezamos con el cuello. Sentate derecho, hombros relajados, mirada al frente.' },
+          { sec: 10, text: 'Girá lentamente la cabeza hacia la derecha hasta donde sea cómodo. Volvé al centro.', voice: 'Girá la cabeza hacia la derecha despacio... y volvé al centro.' },
+          { sec: 10, text: 'Girá hacia la izquierda con el mismo ritmo. Sin forzar.', voice: 'Ahora hacia la izquierda... y al centro. Siempre dentro de lo cómodo.' },
+          { sec: 9, text: 'Incliná suavemente la oreja derecha hacia el hombro derecho. Volvé al centro, luego repetí del otro lado.', voice: 'Incliná la oreja derecha al hombro... volvé... ahora la izquierda.' },
+          { sec: 8, text: 'Terminamos. Hombros bajos. Respirá suave.', voice: 'Muy bien. Terminamos el cuello. Hombros bajos y sueltos.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable, espalda apoyada. Fundamental tener los hombros relajados antes de comenzar.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie con la espalda apoyada en la pared. El apoyo ayuda a mantener la postura durante el movimiento cervical.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba con una almohada fina bajo la cabeza. Los giros laterales se realizan igual. Evitá la flexión hacia adelante en esta posición.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Rango mínimo, casi imperceptible. Solo movimientos dentro del rango completamente libre de dolor.' },
+        },
+        precaution: 'No realizár flexión cervical hacia adelante forzada. Evitá si tenés mareos o vértigo al mover la cabeza.',
+      },
+
+      rodillas: {
+        id: 'rodillas', name: 'Flexión y extensión de rodillas', group: 'A', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate en silla estable. Pies en el suelo, manos sobre los muslos.', voice: 'Empezamos con las rodillas. Sentado, pies en el suelo, manos sobre los muslos.' },
+          { sec: 10, text: 'Levantá lentamente una pierna extendiendo la rodilla hasta donde sea cómodo. Bajá despacio.', voice: 'Levantá la pierna derecha extendiendo la rodilla, despacio... y bajá.' },
+          { sec: 10, text: 'Repetí 4 veces con la pierna derecha.', voice: 'Cuatro veces. Sin apuro. Solo hasta donde es cómodo.' },
+          { sec: 10, text: 'Ahora con la pierna izquierda. El mismo movimiento.', voice: 'Cambiamos a la pierna izquierda. El mismo movimiento, cuatro veces.' },
+          { sec: 10, text: 'Terminás con ambos pies en el suelo. Movés suavemente ambas rodillas hacia los lados.', voice: 'Ahora ambos pies en el suelo. Movemos suavemente las rodillas hacia los lados.' },
+          { sec: 10, text: 'Terminamos. Pies en el suelo. Respirá.', voice: 'Muy bien. Terminamos. Respirá tranquilo.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable. Es la variante principal para este ejercicio.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie junto a una silla o pared. Doblá y extendé levemente la rodilla sin cargar el peso completo.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, rodillas dobladas. Extendé una pierna deslizando el talón sobre la colchoneta, luego volvé. Movimiento suave.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Solo el movimiento de las rodillas hacia los lados estando sentado. Sin levantar la pierna.' },
+        },
+        precaution: 'Evitá si tenés lesión de menisco o ligamentos activa. No forzar la extensión completa.',
+      },
+
+      caderas: {
+        id: 'caderas', name: 'Movilidad de caderas', group: 'A', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate en el borde de la silla, manos apoyadas a los lados para apoyo.', voice: 'Empezamos con las caderas. Sentate en el borde de la silla, manos a los lados para apoyo.' },
+          { sec: 10, text: 'Levantá lentamente una rodilla hacia el pecho hasta donde sea cómodo. Bajá despacio.', voice: 'Levantá una rodilla hacia el pecho, despacio... y bajá.' },
+          { sec: 10, text: 'Repetí 3 veces con cada pierna, alternando.', voice: 'Alternamos. Tres veces cada lado. Sin forzar.' },
+          { sec: 10, text: 'Ahora con ambos pies en el suelo, deslizá una pierna hacia el costado y volvé.', voice: 'Ahora con los dos pies en el suelo. Deslizá una pierna hacia el costado y volvé.' },
+          { sec: 10, text: 'Repetí del otro lado. Movimientos lentos y controlados.', voice: 'Del otro lado. Lentos y controlados.' },
+          { sec: 10, text: 'Terminamos. Pies juntos en el suelo. Respirá tranquilo.', voice: 'Terminamos. Pies en el suelo. Respirá tranquilo.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable, sentado en el borde. Manos apoyadas en los apoyabrazos o laterales de la silla.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie junto a una silla o pared. Levantá una rodilla suavemente. Mantené el apoyo para equilibrio.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, rodillas dobladas. Llevá una rodilla hacia el pecho lentamente y volvé. Luego realizá círculos lentos con la rodilla.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Solo pequeños movimientos de la cadera estando sentado. Deslizar el pie en el suelo sin levantar la pierna.' },
+        },
+        precaution: 'Si tenés prótesis de cadera, consultá con tu médico antes de este ejercicio.',
+      },
+
+      /* ── GRUPO B — Activación funcional ── */
+      marcha_lugar: {
+        id: 'marcha_lugar', name: 'Marcha suave en el lugar', group: 'B', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'De pie, apoyado en una silla o pared. Pies separados al ancho de caderas.', voice: 'De pie, con apoyo. Pies al ancho de caderas. Vamos a marchar sin movernos del lugar.' },
+          { sec: 15, text: 'Levantá alternadamente las rodillas de forma suave. Sin apuro. Ritmo lento.', voice: 'Levantamos las rodillas alternadas. Sin apuro. Uno, dos, uno, dos.' },
+          { sec: 15, text: 'Seguí marchando. Respirá normalmente. Brazos sueltos a los costados.', voice: 'Seguís marchando. Brazos sueltos. Respirás normal.' },
+          { sec: 10, text: 'Bajá el ritmo progresivamente en los últimos 10 segundos.', voice: 'Vamos bajando el ritmo. Más despacio...' },
+          { sec: 10, text: 'Terminamos. Pies juntos. Esperá un momento antes de sentarte.', voice: 'Terminamos la marcha. Pies juntos. Esperá un momento antes de sentarte.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla, levantá las rodillas alternadamente sin levantarte. Es la variante "marcha sentado", igualmente efectiva.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie con una mano apoyada en silla o pared. Realizá la marcha con apoyo para mantener el equilibrio.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Levantá las piernas alternadamente flexionando la rodilla como si marcharas en el aire. Ritmo suave.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Solo el movimiento de levantar levemente el talón del suelo, sin elevar la rodilla. Estando sentado.' },
+        },
+        precaution: 'Si aparece mareo al estar de pie, pasá a la variante sentado o colchoneta.',
+      },
+
+      marcha_sentado: {
+        id: 'marcha_sentado', name: 'Marcha sentado', group: 'B', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate con la espalda apoyada. Pies en el suelo.', voice: 'Empezamos la marcha sentado. Espalda apoyada, pies en el suelo.' },
+          { sec: 15, text: 'Levantá alternadamente las rodillas como si marcharas, sin levantarte de la silla.', voice: 'Levantamos las rodillas alternadas, como si marcharás. Uno, dos, uno, dos.' },
+          { sec: 15, text: 'Podés acompañar con los brazos: codo derecho con rodilla izquierda y viceversa.', voice: 'Si podés, acompañá con los brazos. Codo derecho con rodilla izquierda.' },
+          { sec: 10, text: 'Bajá el ritmo en los últimos segundos.', voice: 'Bajamos el ritmo. Más despacio.' },
+          { sec: 10, text: 'Terminamos. Pies en el suelo. Respirá tranquilo.', voice: 'Terminamos. Pies en el suelo. Muy bien.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'Esta es la variante principal del ejercicio. En silla estable con espalda apoyada.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'Realizá una marcha lenta en el lugar con apoyo. Similar a "marcha en el lugar".' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, alternás la elevación de rodillas hacia el pecho. Movimiento controlado.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Solo pequeños movimientos de los pies, deslizando alternadamente hacia adelante y atrás sin elevar la pierna.' },
+        },
+        precaution: 'Usá una silla estable, sin ruedas. Evitá si tenés dolor lumbar agudo.',
+      },
+
+      talones_alt: {
+        id: 'talones_alt', name: 'Elevación alternada de talones', group: 'B', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'De pie, con ambas manos apoyadas en el respaldo de la silla o en la pared.', voice: 'De pie, con apoyo firme. Vamos a elevar los talones alternadamente.' },
+          { sec: 15, text: 'Levantá el talón derecho del suelo, apoyando los dedos. Bajá. Luego el izquierdo.', voice: 'Levantamos el talón derecho... y bajamos. Ahora el izquierdo. Alternamos.' },
+          { sec: 15, text: 'Seguí alternando a un ritmo cómodo. Sin sacudir el cuerpo.', voice: 'Seguís alternando. Ritmo cómodo. El cuerpo estable.' },
+          { sec: 10, text: 'Bajá el ritmo en los últimos segundos.', voice: 'Bajamos el ritmo. Más suave...' },
+          { sec: 10, text: 'Terminamos. Ambos pies en el suelo. Respirá.', voice: 'Terminamos. Ambos pies en el suelo. Muy bien.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'Sentado en silla. Levantá los talones alternadamente sin levantar los dedos del suelo completamente.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'Esta es la variante principal. Con apoyo en silla o pared para mantener el equilibrio.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, rodillas semiflexionadas. Deslizá el talón derecho alejándolo del cuerpo extendiendo la pierna, luego volvé. Alternás.' },
+          reducida:   { label: 'Movilidad reducida', desc: 'Sentado. Solo un pequeño levantamiento del talón, casi imperceptible.' },
+        },
+        precaution: 'Asegurate de tener apoyo firme antes de comenzar. Evitá si tenés inestabilidad importante.',
+      },
+
+      silla: {
+        id: 'silla', name: 'Sentarse y levantarse de silla', group: 'B', totalSec: 90,
+        steps: [
+          { sec: 15, text: 'Usá una silla estable, sin ruedas. Sentate hacia el borde con los pies separados al ancho de caderas.', voice: 'Vamos a sentarnos y levantarnos de la silla. Usá una silla estable. Sentate hacia el borde, pies separados.' },
+          { sec: 20, text: 'Incliná el tronco ligeramente hacia adelante. Apoyate en los muslos si necesitás. Levantate despacio.', voice: 'Inclinás el tronco hacia adelante, apoyás las manos en los muslos si necesitás... y te levantás despacio.' },
+          { sec: 20, text: 'De pie, respirá un momento. Luego sentate nuevamente de forma controlada.', voice: 'De pie. Respirás un momento... y volvés a sentar, controlado.' },
+          { sec: 20, text: 'Repetí 2 veces más. Sin apuro. El movimiento vale más que la velocidad.', voice: 'Dos veces más. El movimiento vale más que la velocidad.' },
+          { sec: 15, text: 'Terminamos. Sentado. Respirá tranquilo.', voice: 'Terminamos. Muy bien. Respirá tranquilo.' },
+        ],
+        variants: {
+          sentado:    { label: 'Con apoyo de brazos', desc: 'Apoyá las manos en los apoyabrazos o en los muslos para facilitar el movimiento.' },
+          de_pie:     { label: 'Sin apoyo de manos', desc: 'Solo cuando ya tengas suficiente confianza en el movimiento. Brazos cruzados en el pecho.' },
+          colchoneta: { label: 'Desde el suelo (alternativa)', desc: 'Este ejercicio no tiene variante en colchoneta directa. En su lugar: desde la colchoneta, doblás las rodillas y hacés el gesto de incorporarte sin llegar a pararte.' },
+          reducida:   { label: 'Movimiento parcial', desc: 'Solo el gesto de inclinarte hacia adelante y volver, sin llegar a pararte completamente. Desde la silla.' },
+        },
+        precaution: 'Usá siempre una silla estable. Si tenés riesgo de caídas, realizá este ejercicio con otra persona presente.',
+      },
+
+      caminata: {
+        id: 'caminata', name: 'Caminata breve', group: 'B', totalSec: 180,
+        steps: [
+          { sec: 30, text: 'Comenzá caminando despacio, a un ritmo en que puedas hablar con comodidad.', voice: 'Empezamos la caminata. Ritmo cómodo, uno en que puedas hablar sin dificultad.' },
+          { sec: 60, text: 'Mantené el ritmo. Mirada hacia adelante. Brazos sueltos. Respirá normalmente.', voice: 'Seguís caminando. Mirada al frente, brazos sueltos, respirás normal.' },
+          { sec: 60, text: 'Si te sentís bien, mantené el ritmo. Si necesitás parar, podés hacerlo.', voice: 'Si te sentís bien, seguís. Si necesitás pausar, está bien.' },
+          { sec: 30, text: 'Bajá el ritmo en los últimos 30 segundos. Caminá más lento para recuperar.', voice: 'Bajamos el ritmo. Caminamos más lento para recuperar.' },
+        ],
+        variants: {
+          sentado:    { label: 'Marcha sentado (alternativa)', desc: 'Si no podés caminar, realizá marcha sentado con movimientos de brazos. Mismo beneficio cardiovascular.' },
+          de_pie:     { label: 'Exterior o interior', desc: 'Podés caminar en el exterior o dentro de casa. No es necesario subir escaleras ni enfrentar terreno irregular.' },
+          colchoneta: { label: 'Marcha supina (alternativa)', desc: 'Acostado boca arriba, alternás la elevación de rodillas hacia el pecho durante 2-3 minutos. Equivalente en colchoneta.' },
+          reducida:   { label: 'Marcha asistida', desc: 'Con bastón, andador o apoyo de otra persona. El ritmo es completamente libre.' },
+        },
+        precaution: 'Usá calzado cerrado y antideslizante. Evitá caminar en superficies irregulares si tenés riesgo de caídas.',
+      },
+
+      /* ── GRUPO C — Fortalecimiento inicial ── */
+      empujes: {
+        id: 'empujes', name: 'Empujes contra la pared', group: 'C', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'De pie frente a una pared, a un brazo de distancia. Apoyá ambas manos a la altura del pecho.', voice: 'De pie frente a la pared, a un brazo de distancia. Apoyás las manos a la altura del pecho.' },
+          { sec: 10, text: 'Incliná el cuerpo hacia la pared doblando los codos. Lleguemos a la pared de forma controlada.', voice: 'Inclinamos el cuerpo hacia la pared doblando los codos. Controlado.' },
+          { sec: 10, text: 'Empujá la pared y volvé a la posición inicial. No bloquees los codos.', voice: 'Empujás la pared y volvés. Sin bloquear los codos.' },
+          { sec: 15, text: 'Repetí 5 a 8 veces a tu ritmo. Respirá durante el movimiento.', voice: 'De cinco a ocho veces. Respirás durante el movimiento.' },
+          { sec: 15, text: 'Terminamos. Bajá los brazos. Mové suavemente los hombros.', voice: 'Terminamos los empujes. Bajamos los brazos y movemos suavemente los hombros.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado (alternativa)', desc: 'Desde una silla, apoyá las manos en los apoyabrazos y realizá pequeños empujes hacia abajo para activar los tríceps.' },
+          de_pie:     { label: 'De pie contra la pared', desc: 'Esta es la variante principal. Cuanto más lejos estés de la pared, mayor el esfuerzo.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Extendé ambos brazos hacia el techo y realizá pequeñas flexiones y extensiones como si empujaras algo hacia arriba.' },
+          reducida:   { label: 'Solo posición',    desc: 'Solo mantener la posición de apoyo en la pared sin realizar el movimiento de empuje. Activación isométrica.' },
+        },
+        precaution: 'Evitá si tenés dolor en los hombros o muñecas. No bloquees los codos en la extensión.',
+      },
+
+      ext_rodilla: {
+        id: 'ext_rodilla', name: 'Extensión de rodilla sentado', group: 'C', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentate con la espalda apoyada. Manos sobre los muslos.', voice: 'Empezamos la extensión de rodilla. Sentado, espalda apoyada, manos sobre los muslos.' },
+          { sec: 15, text: 'Extendé lentamente la pierna derecha hasta donde sea cómodo. Mantené 2 segundos y bajá.', voice: 'Extendemos la pierna derecha despacio... mantenemos dos segundos... y bajamos.' },
+          { sec: 15, text: 'Repetí 4 veces con la pierna derecha.', voice: 'Cuatro veces con la derecha.' },
+          { sec: 15, text: 'Ahora la pierna izquierda. El mismo movimiento, 4 veces.', voice: 'Ahora la izquierda. Cuatro veces.' },
+          { sec: 5, text: 'Terminamos. Ambos pies en el suelo.', voice: 'Terminamos. Muy bien.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado en silla',  desc: 'Esta es la variante principal. En silla estable, espalda apoyada.' },
+          de_pie:     { label: 'De pie (alternativa)', desc: 'De pie, levantá una rodilla y extendé la pierna suavemente. Con apoyo en pared o silla.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba, una pierna doblada y la otra extendida. Deslizá el talón de la pierna extendida alejándolo y acercándolo al cuerpo lentamente.' },
+          reducida:   { label: 'Sin extensión completa', desc: 'Solo el inicio del movimiento. No extender completamente. El rango es mínimo.' },
+        },
+        precaution: 'Evitá si tenés lesión de menisco o ligamentos activa. No bloquees la rodilla en la extensión.',
+      },
+
+      talones_apoyo: {
+        id: 'talones_apoyo', name: 'Elevación de talones con apoyo', group: 'C', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'De pie frente a una silla o pared. Apoyá ambas manos para equilibrio.', voice: 'De pie frente a la silla o la pared. Apoyamos las manos para equilibrio.' },
+          { sec: 15, text: 'Levantá ambos talones al mismo tiempo, apoyando los dedos. Mantené 2 segundos y bajá.', voice: 'Levantamos los dos talones juntos... mantenemos dos segundos... y bajamos.' },
+          { sec: 15, text: 'Repetí 8 a 10 veces. Ritmo lento y controlado.', voice: 'De ocho a diez veces. Lento y controlado.' },
+          { sec: 10, text: 'En las últimas 2 repeticiones, mantené arriba 3 segundos.', voice: 'Las dos últimas: mantenemos tres segundos arriba.' },
+          { sec: 10, text: 'Terminamos. Pies planos en el suelo. Respirá.', voice: 'Terminamos. Pies planos. Muy bien.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'Sentado en silla. Levantá los talones juntos manteniendo los dedos en el suelo. Activación de pantorrillas.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'Esta es la variante principal. Con apoyo en silla o pared.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba con rodillas semiflexionadas. Levantá suavemente los glúteos del suelo (puente de cadera leve). Activación de cadena posterior.' },
+          reducida:   { label: 'Movimiento mínimo', desc: 'Solo contraé los músculos de la pantorrilla sin llegar a elevar el talón.' },
+        },
+        precaution: 'Asegurate de tener apoyo firme. Bajá con control para proteger el tobillo.',
+      },
+
+      brazos_func: {
+        id: 'brazos_func', name: 'Movimientos funcionales de brazos', group: 'C', totalSec: 60,
+        steps: [
+          { sec: 10, text: 'Sentado o de pie. Brazos a los costados, hombros relajados.', voice: 'Empezamos con los brazos. Hombros relajados, brazos a los costados.' },
+          { sec: 15, text: 'Levantá ambos brazos hacia adelante hasta la altura del hombro. Bajá despacio.', voice: 'Levantamos ambos brazos hacia adelante, hasta la altura del hombro... y bajamos despacio.' },
+          { sec: 15, text: 'Ahora levantá los brazos hacia los costados, como alas. Hasta donde sea cómodo. Bajá.', voice: 'Ahora como alas: levantamos los brazos hacia los costados... y bajamos.' },
+          { sec: 10, text: 'Rotá los antebrazos hacia adentro y afuera. 5 veces.', voice: 'Rotamos los antebrazos hacia adentro y afuera. Cinco veces.' },
+          { sec: 10, text: 'Terminamos. Brazos a los costados. Mové suavemente los hombros.', voice: 'Terminamos. Brazos a los costados. Movés suavemente los hombros.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable. Es una opción totalmente válida.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie junto a la pared. Realizá los movimientos a un ritmo cómodo.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Levantá los brazos hacia el techo y realizá los movimientos en esa posición. La gravedad ofrece resistencia adicional.' },
+          reducida:   { label: 'Rango reducido',   desc: 'Solo levantar los brazos a la mitad de la altura. O solo los codos, dejando las manos caer.' },
+        },
+        precaution: 'Evitá si tenés dolor agudo en los hombros. No levantes los brazos por encima de la cabeza si produce molestias.',
+      },
+
+      postural: {
+        id: 'postural', name: 'Activación postural suave', group: 'C', totalSec: 45,
+        steps: [
+          { sec: 10, text: 'Sentate hacia el borde de la silla, pies en el suelo. Hombros relajados.', voice: 'Empezamos la activación postural. Sentado hacia el borde, pies en el suelo, hombros relajados.' },
+          { sec: 10, text: 'Pegá suavemente los omóplatos hacia atrás y abajo. Como si quisieras juntar los hombros por detrás.', voice: 'Juntamos suavemente los omóplatos hacia atrás y abajo. Sin tensar el cuello.' },
+          { sec: 10, text: 'Mantené esa posición 3 segundos. Soltá. Repetí 3 veces.', voice: 'Mantenemos tres segundos... soltamos. Tres veces.' },
+          { sec: 8, text: 'Alargá suavemente la cabeza hacia el techo. Como si un hilo tirara de tu coronilla.', voice: 'Alargamos la cabeza hacia el techo. Como si un hilo tirara de la coronilla.' },
+          { sec: 7, text: 'Terminamos. Hombros sueltos. Respirá.', voice: 'Terminamos. Hombros sueltos. Muy bien.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'Esta es la variante principal. En silla estable, sentado hacia el borde.' },
+          de_pie:     { label: 'De pie con apoyo', desc: 'De pie con la espalda levemente apoyada en la pared. Realizá los mismos movimientos de omóplatos.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Presioná suavemente los omóplatos contra la colchoneta como si quisieras aplanarlos. Mantenés y soltás.' },
+          reducida:   { label: 'Solo respiración', desc: 'Si no podés realizar el movimiento, solo la respiración consciente con la espalda apoyada activa la musculatura postural.' },
+        },
+        precaution: 'No levantes los hombros hacia las orejas durante este ejercicio. El cuello debe estar relajado.',
+      },
+
+      /* ── GRUPO D — Recuperación ── */
+      movilidad_post: {
+        id: 'movilidad_post', name: 'Movilidad suave posterior', group: 'D', totalSec: 60,
+        steps: [
+          { sec: 12, text: 'Terminamos el ejercicio. Ahora hacemos movimientos suaves para relajar el cuerpo. Hombros y cuello primero.', voice: 'Terminamos. Ahora relajamos. Empezamos con hombros y cuello.' },
+          { sec: 12, text: 'Rotá suavemente los hombros 3 veces hacia atrás.', voice: 'Rotamos los hombros tres veces hacia atrás. Suave.' },
+          { sec: 12, text: 'Incliná la cabeza hacia un lado. Mantené 5 segundos. Cambiá de lado.', voice: 'Inclinamos la cabeza hacia un costado. Cinco segundos... y cambiamos.' },
+          { sec: 12, text: 'Mové suavemente los tobillos haciendo círculos.', voice: 'Ahora los tobillos. Círculos suaves.' },
+          { sec: 12, text: 'Terminamos. Cuerpo en reposo. Respirá tranquilo.', voice: 'Terminamos la movilidad. Cuerpo en reposo. Respirá tranquilo.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla, con la espalda apoyada.' },
+          de_pie:     { label: 'De pie',           desc: 'De pie con apoyo. Los movimientos son los mismos.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Realizá los movimientos de tobillos y hombros en esa posición. Es una posición muy relajante para la recuperación.' },
+          reducida:   { label: 'Solo respiración', desc: 'Si estás muy fatigado, solo la respiración consciente es suficiente para esta fase.' },
+        },
+        precaution: 'Esta fase es de recuperación. No hay que esforzarse. Es un tiempo para escuchar el cuerpo.',
+      },
+
+      relajacion: {
+        id: 'relajacion', name: 'Relajación muscular', group: 'D', totalSec: 60,
+        steps: [
+          { sec: 15, text: 'Sentate o acostáte cómodamente. Cerrá los ojos si querés.', voice: 'Relajación muscular. Sentate o acostáte cómodamente. Podés cerrar los ojos.' },
+          { sec: 15, text: 'Contraé suavemente los pies y los dedos. Mantené 3 segundos y soltá completamente.', voice: 'Contraemos suavemente los pies y dedos. Mantenemos tres segundos... y soltamos completamente.' },
+          { sec: 15, text: 'Ahora las manos: formá un puño suave, mantené y soltá.', voice: 'Las manos: puño suave, mantenemos... y soltamos.' },
+          { sec: 15, text: 'Hombros: subílos levemente hacia las orejas, mantené y soltá. Sentí cómo bajan.', voice: 'Los hombros: subimos, mantenemos... y los dejamos caer. Sentís cómo se relajan.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla, espalda bien apoyada, manos sobre los muslos.' },
+          de_pie:     { label: 'De pie',           desc: 'De pie con apoyo. Aunque la posición ideal para la relajación muscular es sentado o acostado.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba es la posición ideal para este ejercicio. Brazos a los costados, palmas hacia arriba.' },
+          reducida:   { label: 'Solo respiración', desc: 'Sin realizar contracciones. Solo observar las zonas de tensión y soltarlas con la respiración.' },
+        },
+        precaution: 'No es necesario contraer con fuerza. El objetivo es notar la diferencia entre tensión y relajación.',
+      },
+
+      respiracion: {
+        id: 'respiracion', name: 'Respiración cómoda', group: 'D', totalSec: 60,
+        steps: [
+          { sec: 15, text: 'Sentate o acostáte. Apoyá una mano en el pecho y otra en el abdomen.', voice: 'Empezamos la respiración. Una mano en el pecho y otra en el abdomen.' },
+          { sec: 15, text: 'Inhalá suavemente por la nariz. Sentí cómo el abdomen se expande un poco.', voice: 'Inhalamos por la nariz. Sentís cómo el abdomen se expande. Sin forzar.' },
+          { sec: 15, text: 'Exhalá lentamente por la boca, dejando salir el aire sin apuro.', voice: 'Exhalamos por la boca, despacio. Dejamos salir el aire sin apuro.' },
+          { sec: 15, text: 'Repetí 3 ciclos a tu ritmo natural. Sin retener el aire.', voice: 'Tres ciclos más a tu ritmo. Sin retener el aire entre el movimiento.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla con espalda apoyada. Manos en el pecho y el abdomen.' },
+          de_pie:     { label: 'De pie',           desc: 'De pie con apoyo. Aunque sentado o acostado facilita la observación del movimiento abdominal.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba es la posición más completa para este ejercicio. La gravedad facilita la expansión del abdomen.' },
+          reducida:   { label: 'Solo observar',    desc: 'Sin modificar el ritmo respiratorio. Solo observar la respiración natural durante 60 segundos.' },
+        },
+        precaution: 'No forzar la respiración. No retener el aire. No hay que hiperventilar.',
+      },
+
+      recuperacion_resp: {
+        id: 'recuperacion_resp', name: 'Recuperación de la respiración', group: 'D', totalSec: 90,
+        steps: [
+          { sec: 20, text: 'Después del ejercicio, caminá despacio o quedate de pie. Dejá que la respiración vuelva a su ritmo.', voice: 'Recuperación. Caminá despacio o quedate de pie. Dejá que la respiración vuelva sola a su ritmo.' },
+          { sec: 20, text: 'No te sientes de inmediato si estuviste activo. Movete suavemente.', voice: 'No te sientes de inmediato. Movete suavemente. Esto ayuda a la circulación.' },
+          { sec: 20, text: 'Observá si la respiración fue volviendo a la normalidad. Tomá nota de cómo se siente tu cuerpo.', voice: 'Observá si la respiración fue normalizándose. ¿Cómo se siente tu cuerpo?' },
+          { sec: 30, text: 'Podés sentarte cuando sientas que la respiración está tranquila. No hay apuro.', voice: 'Podés sentarte cuando la respiración esté tranquila. No hay apuro.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable. Es la posición de recuperación recomendada si no podés permanecer de pie.' },
+          de_pie:     { label: 'De pie caminando', desc: 'Esta es la variante principal. Caminar despacio facilita la recuperación circulatoria.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba con las rodillas ligeramente dobladas. Respiración libre y cómoda.' },
+          reducida:   { label: 'En reposo completo', desc: 'Sentado o acostado, sin ningún movimiento. Solo la respiración libre.' },
+        },
+        precaution: 'Si la respiración no vuelve a la normalidad en 2-3 minutos después de ejercicio leve, consultá a tu médico.',
+      },
+
+      fatiga: {
+        id: 'fatiga', name: 'Observación de fatiga y molestias', group: 'D', totalSec: 90,
+        steps: [
+          { sec: 20, text: 'Sentate cómodamente. Cerrá los ojos si querés. Escuchá tu cuerpo sin juzgar.', voice: 'Observación final. Sentate cómodamente. Escuchá tu cuerpo sin juzgar.' },
+          { sec: 20, text: '¿Sentís cansancio? ¿En qué zona? ¿Es una fatiga normal o algo que llama la atención?', voice: '¿Sentís cansancio? ¿En qué zona del cuerpo? ¿Es una fatiga esperable o algo diferente?' },
+          { sec: 20, text: '¿Hay alguna molestia articular o muscular? ¿Está en el mismo nivel que antes o aumentó?', voice: '¿Hay alguna molestia articular o muscular? ¿Es igual que antes del ejercicio o cambió?' },
+          { sec: 20, text: '¿Cómo está tu estado de ánimo en comparación al inicio? El movimiento suele mejorar el ánimo.', voice: '¿Cómo está tu estado de ánimo comparado al inicio? El movimiento suele mejorar cómo nos sentimos.' },
+          { sec: 10, text: 'Si notás algo inusual, anotalo para comentarle a tu médico en la próxima consulta.', voice: 'Si notás algo inusual, anotalo para tu próxima consulta médica.' },
+        ],
+        variants: {
+          sentado:    { label: 'Sentado',          desc: 'En silla estable, posición relajada.' },
+          de_pie:     { label: 'De pie',           desc: 'De pie con apoyo, si así lo preferís.' },
+          colchoneta: { label: 'En colchoneta',    desc: 'Acostado boca arriba. Es la posición más cómoda para esta observación.' },
+          reducida:   { label: 'Cualquier posición', desc: 'En la posición que sea más cómoda para vos en este momento.' },
+        },
+        precaution: 'Este espacio es de observación, no de evaluación. No hay respuestas correctas o incorrectas.',
+      },
+
+    }; // fin EXERCISES
+
+    /* ══════════════════════════════════════════════════════════
+       MODAL DE DETALLE — FASE 2B
+    ══════════════════════════════════════════════════════════ */
+
+    const GROUP_META = {
+      A: { label: 'Grupo A — Movilidad articular',   color: '#0284c7', bg: 'grp-a' },
+      B: { label: 'Grupo B — Activación funcional',  color: '#15803d', bg: 'grp-b' },
+      C: { label: 'Grupo C — Fortalecimiento',       color: '#9a5a1a', bg: 'grp-c' },
+      D: { label: 'Grupo D — Recuperación',          color: '#6d28d9', bg: 'grp-d' },
+    };
+
+    const VARIANT_SUBTITLES = {
+      sentado:    'En silla',
+      de_pie:     'Con apoyo',
+      colchoneta: 'Acostado',
+      reducida:   'Rango libre',
+    };
+
+    const modalOverlay   = document.getElementById('exerciseModal');
+    const modalTitle     = document.getElementById('modalExTitle');
+    const modalGroupDot  = document.getElementById('modalGroupDot');
+    const modalGroupLbl  = document.getElementById('modalGroupLabel');
+    const modalIcon      = document.getElementById('modalExIcon');
+    const variantDesc    = document.getElementById('variantDesc');
+    const stepsList      = document.getElementById('modalStepsList');
+    const modalPrecText  = document.getElementById('modalPrecautionText');
+    const modalClose     = document.getElementById('modalClose');
+    const variantBtns    = document.querySelectorAll('.cal-variant-btn');
+    const modalBtnStart  = document.getElementById('modalBtnStart');
+
+    let activeExId      = null;
+    let activeVariant   = 'sentado';
+
+    function openExercise(id) {
+      const ex = EXERCISES[id];
+      if (!ex) return;
+      activeExId = id;
+
+      /* ── Encabezado ── */
+      const gm = GROUP_META[ex.group];
+      modalTitle.textContent     = ex.name;
+      modalGroupDot.style.background = gm.color;
+      modalGroupLbl.textContent  = gm.label;
+      modalIcon.className        = 'cal-modal-head-icon ' + gm.bg;
+
+      /* ── Precaución ── */
+      modalPrecText.textContent = ex.precaution;
+
+      /* ── Pasos ── */
+      renderSteps(ex);
+
+      /* ── Variante activa por defecto ── */
+      activeVariant = 'sentado';
+      variantBtns.forEach(b => {
+        const v = b.dataset.variant;
+        b.classList.toggle('active', v === activeVariant);
+        b.setAttribute('aria-pressed', v === activeVariant ? 'true' : 'false');
+        b.querySelector('span').textContent = VARIANT_SUBTITLES[v];
+      });
+      renderVariantDesc(ex, activeVariant);
+
+      /* ── Mostrar ── */
+      modalOverlay.removeAttribute('hidden');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => { modalOverlay.classList.add('open'); });
+      });
+      modalClose.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderVariantDesc(ex, variantKey) {
+      const v = ex.variants[variantKey];
+      variantDesc.textContent = v ? v.desc : '';
+    }
+
+    function renderSteps(ex) {
+      stepsList.innerHTML = '';
+      ex.steps.forEach((step, i) => {
+        const li = document.createElement('li');
+        li.className = 'cal-step-item';
+        li.innerHTML =
+          '<div class="cal-step-num" aria-hidden="true">' + (i + 1) + '</div>' +
+          '<span class="cal-step-text">' + step.text + '</span>';
+        stepsList.appendChild(li);
+      });
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { modalOverlay.setAttribute('hidden', ''); }, 260);
+    }
+
+    /* ── Cerrar con botón ── */
+    modalClose.addEventListener('click', closeModal);
+
+    /* ── Cerrar al hacer click en el overlay fuera del modal ── */
+    modalOverlay.addEventListener('click', e => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    /* ── Cerrar con Escape ── */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    /* ── Selector de variante ── */
+    variantBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.variant;
+        activeVariant = v;
+        variantBtns.forEach(b => {
+          b.classList.toggle('active', b.dataset.variant === v);
+          b.setAttribute('aria-pressed', b.dataset.variant === v ? 'true' : 'false');
+        });
+        const ex = EXERCISES[activeExId];
+        if (ex) renderVariantDesc(ex, v);
+      });
+    });
+
+    /* ── Conectar todos los botones "Ver ejercicio" ── */
+    document.querySelectorAll('[data-ex]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.ex;
+        voiceUnlocked = true;
+        openExercise(id);
+      });
+    });
+
+    /* ── Botón "Comenzar este ejercicio" desde modal ── */
+    modalBtnStart.addEventListener('click', () => {
+      if (!activeExId) return;
+      closeModal();
+      voiceUnlocked = true;
+      startExec(activeExId, activeVariant);
+    });
+
+    /* ══════════════════════════════════════════════════════════
+       MOTOR DE EJECUCIÓN — FASE 2C
+    ══════════════════════════════════════════════════════════ */
+
+    const CIRC = 377; // 2π × r(60)
+
+    const ROUTINES = {
+      sedentarismo: {
+        3:  ['hombros', 'marcha_lugar', 'recuperacion_resp'],
+        5:  ['hombros', 'tobillos', 'marcha_lugar', 'talones_alt', 'recuperacion_resp'],
+        10: ['hombros', 'tobillos', 'cervical', 'caderas', 'marcha_lugar', 'marcha_sentado', 'talones_alt', 'movilidad_post', 'respiracion', 'fatiga'],
+      },
+      sobrepeso: {
+        3:  ['hombros', 'marcha_sentado', 'recuperacion_resp'],
+        5:  ['hombros', 'marcha_sentado', 'talones_apoyo', 'respiracion', 'recuperacion_resp'],
+        10: ['hombros', 'tobillos', 'marcha_sentado', 'marcha_lugar', 'empujes', 'ext_rodilla', 'talones_apoyo', 'movilidad_post', 'recuperacion_resp', 'fatiga'],
+      },
+      rigidez: {
+        3:  ['hombros', 'tobillos', 'relajacion'],
+        5:  ['hombros', 'tobillos', 'cervical', 'caderas', 'relajacion'],
+        10: ['hombros', 'tobillos', 'cervical', 'rodillas', 'caderas', 'marcha_sentado', 'brazos_func', 'movilidad_post', 'relajacion', 'recuperacion_resp'],
+      },
+      dolor: {
+        3:  ['hombros', 'respiracion', 'fatiga'],
+        5:  ['hombros', 'tobillos', 'respiracion', 'relajacion', 'fatiga'],
+        10: ['hombros', 'cervical', 'tobillos', 'marcha_sentado', 'respiracion', 'relajacion', 'talones_alt', 'movilidad_post', 'recuperacion_resp', 'fatiga'],
+      },
+    };
+
+    /* ── DOM del overlay ── */
+    const execOverlay   = document.getElementById('execOverlay');
+    const execBtnPause  = document.getElementById('execBtnPause');
+    const execBtnNext   = document.getElementById('execBtnNext');
+    const execBtnFinish = document.getElementById('execBtnFinish');
+    const execClose     = document.getElementById('execClose');
+    const execEndClose  = document.getElementById('execEndClose');
+    const ringFg        = document.getElementById('execRingFg');
+
+    /* ── Estado ── */
+    let execQueue      = [];
+    let execQueueIdx   = 0;
+    let execCurrentEx  = null;
+    let execVariantKey = 'sentado';
+    let execStepIdx    = 0;
+    let execStepSec    = 0;
+    let execTimer      = null;
+    let restTimer      = null;
+    let execPaused     = false;
+    let execStartTime  = 0;
+    const REST_SECS    = 8;
+
+    function clearAllTimers() {
+      if (execTimer) { clearInterval(execTimer); execTimer = null; }
+      if (restTimer) { clearInterval(restTimer); restTimer = null; }
+    }
+
+    function showExecState(state) {
+      document.getElementById('execStateExercise').hidden = state !== 'exercise';
+      document.getElementById('execStateRest').hidden     = state !== 'rest';
+      document.getElementById('execStateEnd').hidden      = state !== 'end';
+      document.getElementById('execControls').hidden      = state === 'end';
+    }
+
+    function updateRoutineBar() {
+      const pct = execQueue.length > 0 ? (execQueueIdx / execQueue.length) * 100 : 0;
+      document.getElementById('execRoutineBar').style.width = pct + '%';
+      document.getElementById('execRoutinePos').textContent =
+        'Ejercicio ' + Math.min(execQueueIdx + 1, execQueue.length) + ' de ' + execQueue.length;
+    }
+
+    function updateRing(remaining, total) {
+      if (!total) return;
+      ringFg.style.strokeDashoffset = CIRC * (1 - remaining / total);
+    }
+
+    function openExecOverlay() {
+      execOverlay.removeAttribute('hidden');
+      execOverlay.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        execOverlay.classList.add('open');
+      }));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeExecOverlay() {
+      clearAllTimers();
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      execOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        execOverlay.setAttribute('hidden', '');
+        execOverlay.setAttribute('aria-hidden', 'true');
+      }, 320);
+    }
+
+    function startExec(exId, variantKey) {
+      execQueue      = [exId];
+      execQueueIdx   = 0;
+      execVariantKey = variantKey || 'sentado';
+      execPaused     = false;
+      execStartTime  = Date.now();
+      openExecOverlay();
+      runExercise();
+    }
+
+    function startRoutineExec(profile, dur) {
+      const q = (ROUTINES[profile] || {})[dur] || (ROUTINES[profile] || {})[3] || ['hombros'];
+      execQueue      = q;
+      execQueueIdx   = 0;
+      execVariantKey = 'sentado';
+      execPaused     = false;
+      execStartTime  = Date.now();
+      openExecOverlay();
+      runExercise();
+    }
+
+    function runExercise() {
+      clearAllTimers();
+      execPaused = false;
+      execBtnPause.textContent = 'Pausar';
+
+      const exId = execQueue[execQueueIdx];
+      execCurrentEx = EXERCISES[exId];
+      if (!execCurrentEx) { endRoutine(); return; }
+
+      execStepIdx = 0;
+      document.getElementById('execLabel').textContent =
+        'Ejercicio ' + (execQueueIdx + 1) + ' de ' + execQueue.length;
+      document.getElementById('execName').textContent = execCurrentEx.name;
+
+      const vLabel = (execCurrentEx.variants[execVariantKey] || {}).label || execVariantKey;
+      document.getElementById('execVariantBadge').textContent = vLabel;
+
+      updateRoutineBar();
+      showExecState('exercise');
+      updateProgressDots();
+      runStep();
+    }
+
+    function runStep() {
+      clearInterval(execTimer);
+      const step = execCurrentEx && execCurrentEx.steps[execStepIdx];
+      if (!step) { finishExercise(); return; }
+
+      execStepSec = step.sec;
+      document.getElementById('execStepCounter').textContent =
+        'Paso ' + (execStepIdx + 1) + ' de ' + execCurrentEx.steps.length;
+      document.getElementById('execInstrLabel').textContent = 'Paso ' + (execStepIdx + 1);
+      document.getElementById('execInstrText').textContent  = step.text;
+      document.getElementById('execSecs').textContent       = execStepSec;
+      updateRing(execStepSec, step.sec);
+
+      if (step.voice) hablar(step.voice);
+
+      execTimer = setInterval(() => {
+        if (execPaused) return;
+        execStepSec--;
+        document.getElementById('execSecs').textContent = execStepSec;
+        updateRing(execStepSec, step.sec);
+        if (execStepSec <= 0) {
+          clearInterval(execTimer);
+          execTimer = null;
+          execStepIdx++;
+          runStep();
+        }
+      }, 1000);
+    }
+
+    function finishExercise() {
+      clearAllTimers();
+      execQueueIdx++;
+      if (execQueueIdx >= execQueue.length) {
+        endRoutine();
+      } else {
+        startRest();
+      }
+    }
+
+    function startRest() {
+      const nextEx = EXERCISES[execQueue[execQueueIdx]];
+      showExecState('rest');
+      document.getElementById('execRestNext').textContent =
+        'Siguiente: ' + (nextEx ? nextEx.name : '');
+
+      let sec = REST_SECS;
+      document.getElementById('execRestSecs').textContent = sec;
+      hablar('Descansá. ' + (nextEx ? 'En seguida continuamos con ' + nextEx.name + '.' : ''));
+
+      restTimer = setInterval(() => {
+        if (execPaused) return;
+        sec--;
+        document.getElementById('execRestSecs').textContent = sec;
+        if (sec <= 0) {
+          clearInterval(restTimer);
+          restTimer = null;
+          runExercise();
+        }
+      }, 1000);
+    }
+
+    function endRoutine() {
+      clearAllTimers();
+      const minutos = Math.max(1, Math.round((Date.now() - execStartTime) / 60000));
+      document.getElementById('endStatEjercicios').textContent = execQueue.length;
+      document.getElementById('endStatMin').textContent        = minutos;
+      document.getElementById('execRoutineBar').style.width    = '100%';
+      showExecState('end');
+      hablar('Muy bien. Terminaste la rutina. Hiciste ' + execQueue.length + ' ejercicios. Tomá un momento para observar cómo se siente tu cuerpo.');
+      /* Guardar datos para pre-rellenar el formulario de registro */
+      lastRoutineData = {
+        date: (function(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })(),
+        routine: selectedProfile || null,
+        dur: selectedDur ? parseInt(selectedDur, 10) : null,
+      };
+    }
+
+    execBtnPause.addEventListener('click', () => {
+      execPaused = !execPaused;
+      execBtnPause.textContent = execPaused ? 'Continuar' : 'Pausar';
+      if (execPaused) {
+        if (window.speechSynthesis) speechSynthesis.cancel();
+      } else {
+        const step = execCurrentEx && execCurrentEx.steps[execStepIdx];
+        if (step && step.voice) hablar(step.voice);
+      }
+    });
+
+    execBtnNext.addEventListener('click', () => {
+      clearAllTimers();
+      execPaused = false;
+      execBtnPause.textContent = 'Pausar';
+      execStepIdx++;
+      runStep();
+    });
+
+    execBtnFinish.addEventListener('click', endRoutine);
+
+    execClose.addEventListener('click', () => {
+      endRoutine();
+      setTimeout(closeExecOverlay, 2400);
+    });
+
+    execEndClose.addEventListener('click', closeExecOverlay);
+
+    /* ── Page Visibility API — pausa automática ── */
+    document.addEventListener('visibilitychange', () => {
+      if (!execOverlay.classList.contains('open')) return;
+      if (document.hidden) {
+        execPaused = true;
+        execBtnPause.textContent = 'Continuar';
+        if (window.speechSynthesis) speechSynthesis.cancel();
+      } else {
+        execPaused = false;
+        execBtnPause.textContent = 'Pausar';
+        const step = execCurrentEx && execCurrentEx.steps[execStepIdx];
+        if (step && step.voice) hablar(step.voice);
+      }
+    });
+
+    /* ══════════════════════════════════════════════════════════
+       COLA PERSONALIZADA — FASE 2D
+    ══════════════════════════════════════════════════════════ */
+
+    let customQueue = [];
+
+    const myQueueEmpty   = document.getElementById('myQueueEmpty');
+    const myQueueList    = document.getElementById('myQueueList');
+    const myQueueStart   = document.getElementById('myQueueStart');
+    const myQueueClear   = document.getElementById('myQueueClear');
+    const myQueueCounter = document.getElementById('myQueueCounter');
+    const modalBtnAdd    = document.getElementById('modalBtnAdd');
+
+    const GROUP_BADGE_CLASS = { A: 'grp-a', B: 'grp-b', C: 'grp-c', D: 'grp-d' };
+
+    function renderRoutinePanel() {
+      const n = customQueue.length;
+      myQueueCounter.textContent = n === 0 ? 'Sin ejercicios agregados'
+        : n + (n === 1 ? ' ejercicio agregado' : ' ejercicios agregados');
+      myQueueEmpty.hidden   = n > 0;
+      myQueueList.hidden    = n === 0;
+      myQueueStart.disabled = n === 0;
+      myQueueClear.hidden   = n === 0;
+
+      myQueueList.innerHTML = '';
+      customQueue.forEach((exId, i) => {
+        const ex = EXERCISES[exId];
+        if (!ex) return;
+        const gc = GROUP_BADGE_CLASS[ex.group] || 'grp-a';
+        const li = document.createElement('li');
+        li.className = 'cal-myqueue-item';
+        li.innerHTML =
+          '<span class="cal-myqueue-item-num">' + (i + 1) + '</span>' +
+          '<span class="cal-myqueue-item-name">' + ex.name + '</span>' +
+          '<span class="cal-myqueue-item-group ' + gc + '">' + ex.group + '</span>' +
+          '<button class="cal-myqueue-item-remove" data-idx="' + i + '" aria-label="Quitar ' + ex.name + '">' +
+            '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">' +
+            '<path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+          '</button>';
+        myQueueList.appendChild(li);
+      });
+    }
+
+    function addToRoutine(exId) {
+      if (!EXERCISES[exId]) return;
+      if (customQueue.includes(exId)) {
+        hablar(EXERCISES[exId].name + ' ya está en tu rutina.');
+        return;
+      }
+      customQueue.push(exId);
+      renderRoutinePanel();
+      hablar(EXERCISES[exId].name + ' agregado a tu rutina. Tenés ' + customQueue.length + (customQueue.length === 1 ? ' ejercicio.' : ' ejercicios.'));
+    }
+
+    function updateProgressDots() {
+      const container = document.getElementById('execDots');
+      if (!container) return;
+      container.innerHTML = '';
+      execQueue.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'cal-exec-dot' +
+          (i < execQueueIdx ? ' done' : i === execQueueIdx ? ' current' : '');
+        container.appendChild(dot);
+      });
+    }
+
+    /* ── Delegación de clicks para botones Quitar ── */
+    myQueueList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-idx]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      const exId = customQueue[idx];
+      customQueue.splice(idx, 1);
+      renderRoutinePanel();
+      if (exId && EXERCISES[exId]) hablar(EXERCISES[exId].name + ' quitado de la rutina.');
+    });
+
+    myQueueStart.addEventListener('click', () => {
+      if (customQueue.length === 0) return;
+      voiceUnlocked = true;
+      execQueue      = [...customQueue];
+      execQueueIdx   = 0;
+      execVariantKey = 'sentado';
+      execPaused     = false;
+      execStartTime  = Date.now();
+      openExecOverlay();
+      runExercise();
+    });
+
+    myQueueClear.addEventListener('click', () => {
+      customQueue = [];
+      renderRoutinePanel();
+      hablar('Rutina vaciada.');
+    });
+
+    modalBtnAdd.addEventListener('click', () => {
+      if (activeExId) addToRoutine(activeExId);
+    });
+
+    /* ══════════════════════════════════════════════════════════
+       VISTA PREVIA DE PERFIL Y RUTINA — FASE 3
+    ══════════════════════════════════════════════════════════ */
+
+    const PROFILE_DATA = {
+      sedentarismo: {
+        goal: 'Recuperar movimiento cotidiano y activar el cuerpo gradualmente.',
+        tags: ['Movilidad articular', 'Marcha suave', 'Activación de piernas', 'Caminatas breves'],
+      },
+      sobrepeso: {
+        goal: 'Mejorar progresivamente la tolerancia al movimiento sin impacto articular.',
+        tags: ['Movimientos sentados', 'Caminatas graduales', 'Fortalecimiento básico', 'Sin saltos'],
+      },
+      rigidez: {
+        goal: 'Recuperar movilidad funcional dentro de rangos tolerables y sin forzar.',
+        tags: ['Movilidad articular lenta', 'Ejercicios con apoyo', 'Hombros y caderas', 'Ritmo suave'],
+      },
+      dolor: {
+        goal: 'Favorecer movimiento tolerable y recuperar confianza funcional a tu ritmo.',
+        tags: ['Actividad de baja carga', 'Pausas de recuperación', 'Sin superar el dolor', 'Progresión individual'],
+      },
+    };
+
+    function renderProfilePreview(profile) {
+      const pd = PROFILE_DATA[profile];
+      const preview = document.getElementById('profilePreview');
+      if (!pd || !preview) return;
+      document.getElementById('profilePreviewGoal').textContent = pd.goal;
+      document.getElementById('profilePreviewTags').innerHTML = pd.tags
+        .map(t => '<span class="cal-profile-preview-tag">' + t + '</span>')
+        .join('');
+      preview.hidden = false;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       REGISTRO DE ACTIVIDAD — FASE 4A
+    ══════════════════════════════════════════════════════════ */
+
+    const ACT_KEY = 'cal_act_v1';
+    let lastRoutineData = null;
+
+    function loadSessions() {
+      try { return JSON.parse(localStorage.getItem(ACT_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveSessions(arr) {
+      try { localStorage.setItem(ACT_KEY, JSON.stringify(arr)); } catch {}
+    }
+
+    /* ── Estado del formulario ── */
+    const regVals = { dur: null, effort: null, painBefore: null, painAfter: null, fatigue: null, dizziness: null };
+
+    /* ── Pre-rellenar fecha con hoy ── */
+    (function() {
+      const d = new Date();
+      const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      const f = document.getElementById('regDate');
+      if (f) f.value = iso;
+    })();
+
+    /* ── Escala de botones ── */
+    document.querySelectorAll('.cal-reg-scale-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const scale = btn.dataset.scale;
+        regVals[scale] = btn.dataset.val;
+        document.querySelectorAll('[data-scale="' + scale + '"]').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
+    });
+
+    /* ── Función de pre-relleno (llamada desde FASE 4B) ── */
+    function prefillRegForm(data) {
+      if (!data) return;
+      if (data.date) {
+        const f = document.getElementById('regDate');
+        if (f) f.value = data.date;
+      }
+      if (data.routine) {
+        const s = document.getElementById('regRoutine');
+        if (s) s.value = data.routine;
+      }
+      if (data.dur) {
+        const durStr = String(data.dur);
+        document.querySelectorAll('[data-scale="dur"]').forEach(b => {
+          if (b.dataset.val === durStr) {
+            b.click();
+          }
+        });
+      }
+    }
+
+    /* ── Guardar registro ── */
+    const regSaveBtn = document.getElementById('regSave');
+    if (regSaveBtn) {
+      regSaveBtn.addEventListener('click', () => {
+        const date    = (document.getElementById('regDate') || {}).value;
+        const routine = (document.getElementById('regRoutine') || {}).value;
+        const effortReq = document.getElementById('effortRequired');
+
+        if (!regVals.effort) {
+          if (effortReq) effortReq.classList.add('visible');
+          return;
+        }
+        if (effortReq) effortReq.classList.remove('visible');
+
+        const session = {
+          id:         Date.now(),
+          date:       date || '',
+          routine:    routine || '',
+          dur:        regVals.dur    ? parseInt(regVals.dur, 10)        : null,
+          effort:     parseInt(regVals.effort, 10),
+          painBefore: regVals.painBefore !== null ? parseInt(regVals.painBefore, 10) : null,
+          painAfter:  regVals.painAfter  !== null ? parseInt(regVals.painAfter,  10) : null,
+          fatigue:    regVals.fatigue    !== null ? parseInt(regVals.fatigue,    10) : null,
+          dizziness:  regVals.dizziness  || null,
+          notes:      ((document.getElementById('regNotes') || {}).value || '').trim(),
+        };
+
+        const all = loadSessions();
+        all.unshift(session);
+        saveSessions(all);
+
+        /* Mostrar confirmación */
+        const success = document.getElementById('regSuccess');
+        if (success) {
+          success.classList.add('visible');
+          success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* Resetear escala de botones */
+        Object.keys(regVals).forEach(k => { regVals[k] = null; });
+        document.querySelectorAll('.cal-reg-scale-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        const rr = document.getElementById('regRoutine');
+        if (rr) rr.value = '';
+        const rn = document.getElementById('regNotes');
+        if (rn) rn.value = '';
+
+        setTimeout(() => {
+          if (success) success.classList.remove('visible');
+          /* Re-rellenar fecha */
+          const d = new Date();
+          const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+          const fd = document.getElementById('regDate');
+          if (fd) fd.value = iso;
+        }, 2500);
+      });
+    }
+
+    /* ── Eliminar historial ── */
+    const regDeleteBtn = document.getElementById('regDeleteAll');
+    if (regDeleteBtn) {
+      regDeleteBtn.addEventListener('click', e => {
+        e.preventDefault();
+        if (!window.confirm('¿Eliminar todos los registros guardados en este dispositivo? Esta acción no se puede deshacer.')) return;
+        try { localStorage.removeItem(ACT_KEY); } catch {}
+        const success = document.getElementById('regSuccess');
+        if (success) {
+          success.textContent = 'Todos los registros fueron eliminados.';
+          success.classList.add('visible');
+          setTimeout(() => {
+            success.classList.remove('visible');
+            success.textContent = 'Sesión guardada correctamente.';
+          }, 2500);
+        }
+      });
+    }
+
+    function renderRoutinePreview(profile, dur) {
+      const wrap = document.getElementById('routinePreviewWrap');
+      if (!wrap) return;
+      const ids = (ROUTINES[profile] || {})[dur] || [];
+      if (ids.length === 0) { wrap.hidden = true; return; }
+
+      const profileLabels = {
+        sedentarismo: 'Sedentarismo prolongado', sobrepeso: 'Sobrepeso y baja resistencia',
+        rigidez: 'Rigidez articular', dolor: 'Dolor crónico',
+      };
+      document.getElementById('routinePreviewSubtitle').textContent =
+        (profileLabels[profile] || '') + ' — ' + dur + ' minutos';
+
+      const listEl = document.getElementById('routinePreviewList');
+      listEl.innerHTML = '';
+      let totalSec = 0;
+      ids.forEach((exId, i) => {
+        const ex = EXERCISES[exId];
+        if (!ex) return;
+        totalSec += ex.totalSec;
+        const item = document.createElement('div');
+        item.className = 'cal-routine-preview-item';
+        item.style.animationDelay = (i * 40) + 'ms';
+        item.innerHTML =
+          '<span class="cal-routine-preview-item-num">' + (i + 1) + '</span>' +
+          '<span class="cal-routine-preview-item-name">' + ex.name + '</span>' +
+          '<span class="cal-routine-preview-item-dur">' + ex.totalSec + ' seg</span>';
+        listEl.appendChild(item);
+      });
+
+      document.getElementById('routinePreviewTotal').textContent =
+        ids.length + ' ejercicios · aprox. ' + Math.max(1, Math.round(totalSec / 60)) + ' min';
+      wrap.hidden = false;
+    }
+
+  })();
+  </script>
+
+</body>
+</html>
