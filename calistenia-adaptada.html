@@ -1060,7 +1060,7 @@
     .cal-myqueue-item-group.grp-b { background: rgba(21,128,61,.10); color: #15803d; }
     .cal-myqueue-item-group.grp-c { background: rgba(154,90,26,.10); color: #9a5a1a; }
     .cal-myqueue-item-group.grp-d { background: rgba(109,40,217,.10); color: #6d28d9; }
-    .cal-myqueue-item-remove { width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(220,38,38,.20); background: rgba(220,38,38,.06); color: #dc2626; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .cal-myqueue-item-remove { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(220,38,38,.20); background: rgba(220,38,38,.06); color: #dc2626; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .cal-myqueue-item-remove:hover { background: rgba(220,38,38,.14); }
     .cal-myqueue-actions { display: flex; gap: 8px; }
     .cal-myqueue-btn-start { flex: 1; padding: 14px; border-radius: 16px; border: none; background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(27,75,138,.22); transition: opacity .15s ease; }
@@ -1105,7 +1105,7 @@
       border: 1.5px solid rgba(15,23,42,.14); background: var(--surface);
       font-family: inherit; font-size: 14px; color: var(--text);
     }
-    .cal-reg-input:focus { outline: none; border-color: #1b4b8a; }
+    .cal-reg-input:focus { outline: none; border-color: #1b4b8a; box-shadow: 0 0 0 3px rgba(27,75,138,.18); }
     .cal-reg-scale { display: flex; gap: 6px; flex-wrap: wrap; }
     .cal-reg-scale-btn {
       flex: 1; min-width: 44px; padding: 10px 4px; border-radius: 12px;
@@ -1125,7 +1125,7 @@
       font-family: inherit; font-size: 14px; color: var(--text);
       min-height: 80px; resize: vertical;
     }
-    .cal-reg-textarea:focus { outline: none; border-color: #1b4b8a; }
+    .cal-reg-textarea:focus { outline: none; border-color: #1b4b8a; box-shadow: 0 0 0 3px rgba(27,75,138,.18); }
     .cal-reg-privacy { padding: 12px 14px; border-radius: 12px; background: rgba(27,75,138,.04); border: 1px solid rgba(27,75,138,.10); font-size: 12px; color: var(--muted); line-height: 1.6; }
     .cal-reg-save { width: 100%; padding: 15px; border-radius: 16px; border: none; background: linear-gradient(135deg, #1b4b8a, #133a6e); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(27,75,138,.22); }
     .cal-reg-save:disabled { opacity: .4; cursor: default; box-shadow: none; }
@@ -1211,6 +1211,12 @@
     .cal-wsess-btn.gcal::before { content: ''; display: inline-block; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='17' rx='2' stroke='%234285f4' stroke-width='2'/%3E%3Cpath d='M3 9h18' stroke='%234285f4' stroke-width='2'/%3E%3Cpath d='M8 2v3M16 2v3' stroke='%234285f4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
     .cal-ics-btn { padding: 10px 16px; border-radius: 12px; border: 1.5px solid rgba(27,75,138,.22); background: rgba(27,75,138,.06); color: #1b4b8a; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
     .cal-ics-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(15,23,42,.04); border: 1px solid rgba(15,23,42,.08); line-height: 1.5; }
+
+    /* ── Accesibilidad: foco visible para teclado (FASE 7) ── */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #1b4b8a;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 
@@ -1280,7 +1286,7 @@
         </p>
         <ul class="cal-safety-body" style="margin:10px 0 0 18px; padding:0;">
           <li>Consul&shy;tá con tu médico antes de iniciar actividad física si tenés enfermedades cardiovasculares no estabilizadas, problemas respiratorios, o caídas recientes.</li>
-          <li>Los psicofármacos pueden afectar el equilibrio, la presión arterial y la tolerancia al esfuerzo. Tomá esto en cuenta.</li>
+          <li>Algunos medicamentos pueden producir somnolencia, afectar el equilibrio, bajar la presión arterial al levantarse (hipotensión ortostática) o reducir la tolerancia al calor y al esfuerzo. Si tomás medicación y notás alguno de estos efectos, tené especial cuidado al iniciar el movimiento.</li>
           <li>Podés detener cualquier ejercicio en cualquier momento, sin necesidad de completarlo.</li>
           <li>La selección de un perfil es orientativa y no constituye una evaluación médica.</li>
         </ul>
@@ -3013,6 +3019,21 @@
     /* ── Cerrar al hacer click en el overlay fuera del modal ── */
     modalOverlay.addEventListener('click', e => {
       if (e.target === modalOverlay) closeModal();
+    });
+
+    /* ── Focus trap en el modal (accesibilidad teclado) ── */
+    modalOverlay.addEventListener('keydown', function(e) {
+      if (!modalOverlay.classList.contains('open') || e.key !== 'Tab') return;
+      var focusable = Array.from(modalOverlay.querySelectorAll(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      ));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
 
     /* ── Cerrar con Escape ── */
