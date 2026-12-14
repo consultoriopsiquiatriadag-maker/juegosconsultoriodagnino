@@ -682,6 +682,22 @@
     }
     .cal-resource-arrow svg { width: 15px; height: 15px; }
 
+    /* ── Imagen de portada ── */
+    .cal-cover {
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 24px rgba(14,34,57,.18);
+    }
+    .cal-cover img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    @media (min-width: 560px) { .cal-cover img { height: 300px; } }
+    @media (min-width: 900px) { .cal-cover img { height: 380px; } }
 
     /* ── Grupos de ejercicios: colores ── */
     .grp-a { background: rgba(14,165,233,.12); }
@@ -1279,6 +1295,14 @@
   </section>
 
   <main class="wrap" style="padding-top:20px; padding-bottom:32px;">
+
+    <!-- IMAGEN DE PORTADA -->
+    <div class="cal-cover">
+      <img src="calistenia-cover.webp"
+           alt="Personas adultas realizando ejercicios de movilidad funcional adaptada en sillas y con apoyo en pared"
+           loading="eager"
+           width="1920" height="1080">
+    </div>
 
     <!-- AVISO DE SEGURIDAD -->
     <section class="section cal-section" aria-label="Precauciones y seguridad">
