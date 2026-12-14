@@ -4158,10 +4158,11 @@
         while (node) { var nx = node.nextSibling; safetyBodyDiv.appendChild(node); node = nx; }
         safetyDiv.appendChild(safetyBodyDiv);
 
+        safetyBodyDiv.setAttribute('hidden', '');
         var safetyBtn = document.createElement('button');
         safetyBtn.type = 'button';
-        safetyBtn.className = 'cal-accordion-toggle open';
-        safetyBtn.setAttribute('aria-expanded', 'true');
+        safetyBtn.className = 'cal-accordion-toggle';
+        safetyBtn.setAttribute('aria-expanded', 'false');
         safetyBtn.setAttribute('aria-controls', 'cal-safety-body');
         safetyBtn.setAttribute('aria-label', 'Mostrar u ocultar precauciones');
         safetyBtn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5l5 5 5-5"/></svg>';
@@ -4185,8 +4186,8 @@
 
       /* Secciones con .section-card */
       [
-        { id: 'biblioteca',   open: true  },
-        { id: 'rutina',       open: true  },
+        { id: 'biblioteca',   open: false },
+        { id: 'rutina',       open: false },
         { id: 'registro',     open: false },
         { id: 'planificador', open: false },
       ].forEach(function(cfg) {
