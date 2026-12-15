@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-AR">
 <head>
   <meta charset="utf-8" />
@@ -8,13 +8,13 @@
 
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#0e2239">
-  <link rel="canonical" href="https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada">
+  <link rel="canonical" href="https://consultoriodagnino.com.ar/calistenia-adaptada">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Consultorio Dr. Pedro Nicolas Dagnino">
   <meta property="og:title" content="Calistenia funcional adaptada">
   <meta property="og:description" content="Ejercicios progresivos para recuperar movilidad, fuerza y confianza en el movimiento.">
-  <meta property="og:url" content="https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada">
+  <meta property="og:url" content="https://consultoriodagnino.com.ar/calistenia-adaptada">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3915,7 +3915,7 @@
 
       var title = (GCAL_TITLES[session.routine] || 'Rutina de ejercicios') + ' — ' + dur + ' min';
       var desc  = 'Sesión de movimiento funcional adaptado.' +
-                  '\n\nAbrir guía: https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada';
+                  '\n\nAbrir guía: https://consultoriodagnino.com.ar/calistenia-adaptada';
 
       return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
         '&text='    + encodeURIComponent(title) +
@@ -3954,10 +3954,10 @@
         var utcStart = new Date(localStart.getTime() + 3 * 3600000);
         var utcEnd   = new Date(utcStart.getTime() + (ses.dur || 5) * 60000);
         var title = (GCAL_TITLES[ses.routine] || 'Rutina de ejercicios') + ' — ' + (ses.dur || 5) + ' min';
-        var desc  = 'Sesion de movimiento funcional adaptado. Abrir guia: https://juegosconsultoriodagnino.netlify.app/calistenia-adaptada';
+        var desc  = 'Sesion de movimiento funcional adaptado. Abrir guia: https://consultoriodagnino.com.ar/calistenia-adaptada';
         lines.push(
           'BEGIN:VEVENT',
-          'UID:cal-' + ses.id + '@juegosconsultoriodagnino.netlify.app',
+          'UID:cal-' + ses.id + '@consultoriodagnino.com.ar',
           'DTSTAMP:' + dtstamp,
           'DTSTART:' + formatUTCforICS(utcStart),
           'DTEND:'   + formatUTCforICS(utcEnd),

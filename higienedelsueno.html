@@ -676,7 +676,16 @@
     });
 
     document.querySelectorAll('a[href="#checklist"]').forEach(link => link.addEventListener("click", () => { document.getElementById("checklist").open = true; }));
-    if (location.hash === "#checklist") document.getElementById("checklist").open = true;
+    function abrirSeccionEnlazada(){
+      const id = location.hash.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const details = target.closest("details");
+      if (details) details.open = true;
+    }
+    abrirSeccionEnlazada();
+    window.addEventListener("hashchange", abrirSeccionEnlazada);
     render();
   </script>
 

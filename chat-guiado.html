@@ -49,6 +49,35 @@
     .chat-message-user { background: #174c64; color: #fff; }
     #chatInput { border-color: #829ca5; color: #172d37; }
     #chatInput::placeholder { color: #526770; opacity: 1; }
+    /* Superficie y controles del chat */
+    #chat { border-color:#c8d8dc; box-shadow:0 12px 32px rgba(27,52,60,.08); scroll-margin-top:90px; }
+    #chat.card-hover:hover { transform:none; }
+    .chat-conversation { background:#e6f0ef; border-color:#a4c1bc; }
+    #chatLog { min-height:180px; padding:12px; background:#f6faf9; border:1px solid #c8dad7; border-radius:8px; }
+    #chatInput { min-width:0; }
+    #chatSend { background:#126b60; }
+    .chat-urgent-link { display:inline-block; margin-left:6px; color:#8b2720; font-weight:700; text-decoration:underline; }
+    .chat-conversation button:focus-visible, .chat-urgent-link:focus-visible { outline:3px solid #136c61; outline-offset:3px; }
+    @media (max-width:640px) { #chatLog { min-height:150px; } }
+    .chat-intro-details { margin:16px 0 10px; border:1px solid rgba(255,255,255,.32); border-radius:8px; }
+    .chat-intro-details summary { cursor:pointer; padding:12px 14px; font-weight:600; }
+    .chat-intro-details summary:focus-visible { outline:3px solid #a7d8cf; outline-offset:3px; }
+    .chat-intro-content { padding:4px 14px 0; }
+    .chat-intro-safety { margin:0 0 18px; color:#fff; font-size:14px; }
+    .chat-intro-safety a { color:#fff; font-weight:700; text-decoration:underline; }
+    .chat-about { margin-top:8px; max-width:580px; }
+    .chat-about summary { cursor:pointer; color:#175a62; font-size:14px; font-weight:600; }
+    .chat-about summary:focus-visible { outline:3px solid #136c61; outline-offset:3px; }
+    .chat-about p:first-of-type { margin-top:10px; }
+    .chat-conversation { background:#d5e8e5; border:2px solid #72a69d; box-shadow:0 8px 22px rgba(23,76,68,.10); }
+    .chat-conversation .chat-about { margin:0 0 14px; }
+    .chat-conversation #chatModeWait, .chat-conversation #chatModeHome { color:#173d40; }
+    .chat-conversation #chatModeWait[aria-pressed="true"], .chat-conversation #chatModeHome[aria-pressed="true"] { background:#176759; border-color:#176759; color:#fff; }
+    .chat-conversation #chatReset { color:#173d40; }
+    .chat-typing { display:inline-block; padding:10px 14px; border:1px solid #a3b6bd; border-radius:12px; background:#fff; color:#31555b; font-size:14px; animation:chat-typing-pulse 1.1s ease-in-out infinite; }
+    @keyframes chat-typing-pulse { 0%, 100% { opacity:1; } 50% { opacity:.48; } }
+    #chatSend:disabled { opacity:.65; cursor:wait; }
+    @media (prefers-reduced-motion:reduce) { .chat-typing { animation:none; } }
   </style>
 </head>
 
@@ -100,6 +129,9 @@
     <div class="max-w-7xl mx-auto px-6 py-10 md:py-12">
       <div class="max-w-3xl">
         <h1 class="text-3xl md:text-4xl font-light mb-1">Chat de Apoyo Guiado</h1>
+        <details class="chat-intro-details">
+          <summary>Información sobre este recurso</summary>
+          <div class="chat-intro-content">
         <p class="text-white/60 text-sm font-medium tracking-wide mb-4">Orientación automática, breve y psicoeducativa</p>
         <p class="text-white/80 leading-relaxed mb-5">
           Podés usar este espacio para ordenar una emoción, buscar una herramienta breve o elegir un recurso de la sala de espera virtual.
@@ -117,6 +149,9 @@
           <span>Puede registrar estadísticas anónimas de uso para mejorar los recursos del sitio, sin guardar conversaciones completas ni datos personales.</span>
         </div>
 
+          </div>
+        </details>
+        <p class="chat-intro-safety">Este recurso no atiende urgencias. <a href="#bloque-seguridad">Necesito ayuda inmediata</a></p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="#chat"
              class="inline-flex justify-center items-center rounded-xl bg-inst-blue text-white font-semibold px-5 py-3 hover:opacity-95 soft-ring">
@@ -224,17 +259,19 @@
 
         <!-- CHAT -->
         <div id="chat" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-7 card-hover">
-          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-            <div>
-              <h2 class="text-xl font-semibold mb-1">Chat de Apoyo Guiado</h2>
-              <p class="text-inst-gray text-sm leading-relaxed">
-                Escribí lo que te pasa o elegí una opción. Este chat propone ejercicios breves de respiración, mindfulness y orientación a recursos del sitio.
-              </p>
-              <p class="text-xs text-inst-gray mt-2">
-                No guarda datos personales, no realiza diagnósticos y no reemplaza la consulta médica. Supervisado por el <strong>Dr. Pedro Nicolas Dagnino</strong>.
-              </p>
-            </div>
+          <h2 class="text-xl font-semibold mb-1">Chat de Apoyo Guiado</h2>
 
+          <div class="mt-5 grid lg:grid-cols-12 gap-4">
+            <div class="chat-conversation lg:col-span-8 rounded-2xl border border-gray-100 bg-inst-light p-4">
+              <details class="chat-about">
+                <summary>Información sobre el chat</summary>
+                <p class="text-inst-gray text-sm leading-relaxed">
+                  Escribí lo que te pasa o elegí una opción. Este chat propone ejercicios breves de respiración, mindfulness y orientación a recursos del sitio.
+                </p>
+                <p class="text-xs text-inst-gray mt-2">
+                  Los mensajes se muestran durante esta sesión; evitá compartir datos personales. No realiza diagnósticos ni reemplaza la consulta médica. Supervisado por el <strong>Dr. Pedro Nicolas Dagnino</strong>.
+                </p>
+              </details>
             <div class="flex flex-wrap gap-2">
               <button id="chatModeWait"
                 class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-inst-light border border-gray-200 hover:bg-white soft-ring"
@@ -260,12 +297,9 @@
                 Reiniciar
               </button>
             </div>
-          </div>
 
-          <div class="mt-5 grid lg:grid-cols-12 gap-4">
-            <div class="chat-conversation lg:col-span-8 rounded-2xl border border-gray-100 bg-inst-light p-4">
-              <p class="text-xs text-inst-gray mb-3" role="note">
-                Este chat orienta recursos del sitio. No reemplaza una consulta profesional ni atiende urgencias.
+              <p class="text-xs text-inst-gray mb-3 mt-3" role="note">
+                Este chat ofrece respuestas automáticas por temas. No reemplaza una consulta profesional ni atiende urgencias. <a href="#bloque-seguridad" class="chat-urgent-link">Necesito ayuda inmediata</a>
               </p>
               <div id="chatLog" class="space-y-3 max-h-[420px] overflow-auto pr-1"
                    role="log" aria-live="polite" aria-label="Conversación del Chat de Apoyo Guiado"></div>
@@ -290,15 +324,10 @@
             </div>
 
             <div class="lg:col-span-4 space-y-3">
-              <div class="rounded-2xl border border-gray-100 bg-white p-4">
-                <p class="text-sm font-semibold mb-1">Acciones sugeridas</p>
-                <p class="text-xs text-inst-gray mb-3">Van cambiando según lo que escribas.</p>
-                <div id="chatActions" class="flex flex-col gap-2"></div>
-              </div>
 
-              <div class="rounded-2xl border border-gray-100 bg-white p-4">
-                <p class="text-sm font-semibold mb-2">Atajos rápidos</p>
-                <div class="grid grid-cols-1 gap-2">
+              <details class="rounded-2xl border border-gray-100 bg-white p-4">
+                <summary class="cursor-pointer text-sm font-semibold">Atajos rápidos</summary>
+                <div class="grid grid-cols-1 gap-2 mt-3">
                   <button data-quick="calmar"
                     class="w-full rounded-xl bg-inst-light border border-gray-200 text-inst-navy font-semibold py-3 text-sm hover:bg-white soft-ring text-left px-3">
                     Necesito calmarme
@@ -354,7 +383,7 @@
                     Nota: el audio se reproduce solo al tocar el botón. Si el audio está silenciado arriba, al iniciar un ejercicio se activará.
                   </p>
                 </div>
-              </div>
+              </details>
 
               <div class="rounded-2xl border border-gray-100 bg-white p-4">
                 <p class="text-sm font-semibold mb-2">Privacidad</p>
@@ -745,7 +774,7 @@
     const chatLog = document.getElementById("chatLog");
     const chatInput = document.getElementById("chatInput");
     const chatSend = document.getElementById("chatSend");
-    const chatActions = document.getElementById("chatActions");
+
     const modeWait = document.getElementById("chatModeWait");
     const modeHome = document.getElementById("chatModeHome");
     const resetBtn = document.getElementById("chatReset");
@@ -768,11 +797,10 @@
         ? "chat-message-user bg-inst-blue text-white"
         : "chat-message-assistant bg-white border border-gray-200 text-inst-navy";
       const safetyClass = (variant === "safety" && !isUser) ? " chat-bubble-safety" : "";
-      wrap.innerHTML = `
-        <div class="${baseClass}${safetyClass} max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed">
-          ${text.replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-        </div>
-      `;
+      const message = document.createElement("div");
+      message.className = `${baseClass}${safetyClass} max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed`;
+      message.textContent = text;
+      wrap.appendChild(message);
       chatLog.appendChild(wrap);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
@@ -839,7 +867,9 @@
     }
 
     function renderActions(items){
-      chatActions.innerHTML = "";
+      const chatActions = document.createElement("div");
+      chatActions.className = "chat-inline-actions flex flex-wrap gap-2";
+      chatActions.setAttribute("aria-label", "Recursos sugeridos");
 
       if (items.length) {
         // Se registra (de forma anónima y agregada) qué tipo de recurso se
@@ -885,6 +915,7 @@
         }
         chatActions.appendChild(el);
       });
+      if (items.length) { chatLog.appendChild(chatActions); chatLog.scrollTop = chatLog.scrollHeight; }
     }
 
     /* ===== FASE 4 — Detección de categorías y respuestas diferenciadas =====
@@ -919,7 +950,10 @@
         actions: [
           { label:"Conciliar el sueño", link:"sueno.html" },
           { label:"Cierre del día", link:"cierre-del-dia.html" },
-          { label:"Higiene del sueño", link:"higienedelsueno.html" }
+          { label:"Higiene del sueño", link:"higienedelsueno.html" },
+          { label:"Checklist de hábitos de sueño", link:"higienedelsueno.html#checklist" },
+          { label:"Posturas al dormir y podcast", link:"higienedelsueno.html#posturas-sueno" },
+          { label:"Consejos para convivientes", link:"higienedelsueno.html#cuidadores-sueno" }
         ]
       },
       {
@@ -1044,23 +1078,24 @@
         return;
       }
 
-      // 7. Texto válido pero no reconocido — respuesta contextual según modo
-      if (mode === "wait"){
-        bubble("assistant",
-          "Entiendo. Estás en sala de espera. Hagamos algo simple: exhalá más largo que la inhalación (4-6) por 60 segundos. " +
-          "Después contame: ¿la tensión subió, bajó o quedó igual?"
-        );
-      } else {
-        bubble("assistant",
-          "Te leo. Podemos bajar un cambio: agua, postura cómoda y una respiración lenta. " +
-          "Contame: ¿qué es lo más molesto de esto ahora mismo (1 frase)?"
-        );
-      }
-
+      // El sistema orienta por temas; no interpreta una conversación abierta.
+      bubble("assistant", "Gracias por compartirlo. No pude identificar bien el tema con esas palabras, pero podés elegir un atajo o probar con ansiedad, sueño, tristeza o turno. Si necesitás ayuda urgente, usá el acceso de ayuda inmediata.");
       renderActions(actionsFor(userText));
     }
 
+    let pendingReply = null;
+    function finishPendingReply(deliver){
+      if (!pendingReply) return;
+      const pending = pendingReply;
+      pendingReply = null;
+      clearTimeout(pending.timer);
+      pending.indicator.remove();
+      chatSend.disabled = false;
+      if (deliver) assistantReply(pending.text);
+    }
+
     function send(){
+      if (pendingReply) return;
       const txt = chatInput.value.trim();
       if (!txt){
         bubble("assistant", "Escribí una palabra o frase breve para poder orientarte.");
@@ -1069,10 +1104,24 @@
       }
       bubble("user", txt);
       chatInput.value = "";
-      assistantReply(txt);
+      // Los avisos de seguridad no deben esperar la animación.
+      if (/suicid|matarme|quiero matar|quiero morir|autoles|no quiero vivir|me voy a lastimar|lastimarme|hacer(me)? da[ñn]o|violencia|riesgo/i.test(txt)){
+        assistantReply(txt);
+        return;
+      }
+      const indicator = document.createElement("div");
+      indicator.className = "chat-typing";
+      indicator.setAttribute("role", "status");
+      indicator.textContent = "Respondiendo...";
+      chatLog.appendChild(indicator);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      chatSend.disabled = true;
+      const timer = setTimeout(() => finishPendingReply(true), 1000);
+      pendingReply = { text: txt, indicator, timer };
     }
 
     function reset(){
+      finishPendingReply(false);
       const isFirstOpen = !sessionStats.chatOpened;
       sessionStats.chatOpened = true;
       sessionStats.resourceChosen = false;
@@ -1080,7 +1129,7 @@
 
       chatLog.innerHTML = "";
       bubble("assistant",
-        "Hola. Podés usar este espacio para ordenar una emoción, buscar una herramienta breve o encontrar un recurso del sitio. " +
+        "Hola, estoy aquí para orientarte con recursos de este sitio. Podés contarme brevemente cómo te sentís o elegir un atajo. " +
         "¿Qué te está pasando ahora mismo?"
       );
       renderActions(actionsFor(""));
@@ -1111,6 +1160,7 @@
     }
 
     function quickReply(key){
+      finishPendingReply(key !== "riesgo");
       trackChatEvent("quick_action", { quick_action: key });
 
       if (key === "riesgo") { mostrarSeguridad(); return; }
